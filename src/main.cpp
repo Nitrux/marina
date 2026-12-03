@@ -10,6 +10,7 @@
 #include <QLockFile>
 #include <QMargins>
 #include <QPointer>
+#include <QRectF>
 #include <QRegion>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
@@ -46,24 +47,20 @@ public:
     {
     }
 
-    Q_INVOKABLE void setInputRegion(QObject *windowObject, bool hidden)
+    Q_INVOKABLE void setInputRegion(QObject *windowObject, bool hidden, const QRectF &dockGeometry)
     {
         auto *window = qobject_cast<QWindow *>(windowObject);
         if (!window)
             return;
 
+        QRect inputRect = dockGeometry.toAlignedRect().intersected(
+            QRect(QPoint(0, 0), window->size()));
         if (hidden)
         {
             constexpr int revealStrip = 3;
-            window->setMask(QRegion(0,
-                                    qMax(0, window->height() - revealStrip),
-                                    window->width(),
-                                    revealStrip));
+            inputRect.setTop(qMax(inputRect.top(), inputRect.bottom() - revealStrip + 1));
         }
-        else
-        {
-            window->setMask(QRegion());
-        }
+        window->setMask(QRegion(inputRect));
     }
 
 };

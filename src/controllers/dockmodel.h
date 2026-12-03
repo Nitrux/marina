@@ -48,7 +48,8 @@ public:
         FloatingRole,
         MessageCountRole,
         LaunchingRole,
-        SeparatorRole
+        SeparatorRole,
+        RemovingRole
     };
     Q_ENUM(Role)
 
@@ -83,6 +84,7 @@ public:
     Q_INVOKABLE void togglePinned(int row);
     Q_INVOKABLE void movePinned(int fromRow, int toRow);
     Q_INVOKABLE void refresh();
+    Q_INVOKABLE void finishRemoval(const QString &appId);
 
 signals:
     void dockWidthChanged();
@@ -173,6 +175,7 @@ private:
     QHash<QString, QString> m_desktopAliases;
     QHash<QString, QString> m_desktopIconAliases;
     QList<DockEntry> m_entries;
+    QSet<QString> m_removingAppIds;
     QStringList m_pinnedIds;
     QString m_configFile;
     int m_dockWidth = 0;

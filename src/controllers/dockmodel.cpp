@@ -247,6 +247,8 @@ QVariant DockModel::data(const QModelIndex &index, int role) const
             return m_messageCounts.value(entry.appId, 0);
         case LaunchingRole:
             return m_launchingAppIds.contains(entry.appId);
+        case RemovingRole:
+            return m_removingAppIds.contains(entry.appId);
         case SeparatorRole:
             return !entry.pinned && index.row() > 0 && m_entries.at(index.row() - 1).pinned;
         default:
@@ -269,7 +271,8 @@ QHash<int, QByteArray> DockModel::roleNames() const
         {FloatingRole, "floating"},
         {MessageCountRole, "messageCount"},
         {LaunchingRole, "launching"},
-        {SeparatorRole, "separatorBefore"}
+        {SeparatorRole, "separatorBefore"},
+        {RemovingRole, "removing"}
     };
 }
 
@@ -1425,33 +1428,69 @@ void DockModel::rebuild(const QJsonArray &clients)
         nextEntries.append(entry);
     }
 
-    bool sameRowIdentity = m_entries.size() == nextEntries.size();
-    if (sameRowIdentity)
+    // Keep departing delegates alive until their QML exit animation finishes.
+    for (qsizetype row = 0; row < m_entries.size(); ++row)
     {
-        for (qsizetype row = 0; row < m_entries.size(); ++row)
+        const DockEntry &entry = m_entries.at(row);
+        const bool present = std::any_of(nextEntries.cbegin(), nextEntries.cend(),
+                                        [&entry](const DockEntry &next) {
+                                            return next.appId == entry.appId;
+                                        });
+        if (present)
+            m_removingAppIds.remove(entry.appId);
+        else
         {
-            if (m_entries.at(row).appId != nextEntries.at(row).appId)
-            {
-                sameRowIdentity = false;
-                break;
-            }
+            m_removingAppIds.insert(entry.appId);
+            nextEntries.insert(qMin(row, nextEntries.size()), entry);
         }
     }
 
-    if (sameRowIdentity)
+    // Reconcile by app identity so focus and membership changes keep delegates.
+    for (qsizetype row = 0; row < nextEntries.size(); ++row)
     {
-        m_entries = std::move(nextEntries);
-        if (!m_entries.isEmpty())
+        qsizetype source = row;
+        while (source < m_entries.size()
+               && m_entries.at(source).appId != nextEntries.at(row).appId)
+            ++source;
+
+        if (source == m_entries.size())
         {
-            emit dataChanged(index(0, 0),
-                             index(static_cast<int>(m_entries.size() - 1), 0));
+            beginInsertRows({}, static_cast<int>(row), static_cast<int>(row));
+            m_entries.insert(row, nextEntries.at(row));
+            endInsertRows();
         }
+        else if (source != row)
+        {
+            beginMoveRows({}, static_cast<int>(source), static_cast<int>(source),
+                          {}, static_cast<int>(row));
+            m_entries.move(source, row);
+            endMoveRows();
+        }
+        m_entries[row] = nextEntries.at(row);
+    }
+
+    if (!m_entries.isEmpty())
+        emit dataChanged(index(0, 0), index(static_cast<int>(m_entries.size() - 1), 0));
+}
+
+void DockModel::finishRemoval(const QString &appId)
+{
+    if (!m_removingAppIds.remove(appId))
+        return;
+
+    for (qsizetype row = 0; row < m_entries.size(); ++row)
+    {
+        if (m_entries.at(row).appId != appId)
+            continue;
+
+        beginRemoveRows({}, static_cast<int>(row), static_cast<int>(row));
+        m_entries.removeAt(row);
+        endRemoveRows();
+        if (!m_entries.isEmpty())
+            emit dataChanged(index(0, 0), index(static_cast<int>(m_entries.size() - 1), 0),
+                             {SeparatorRole});
         return;
     }
-
-    beginResetModel();
-    m_entries = std::move(nextEntries);
-    endResetModel();
 }
 
 void DockModel::applyClientReply(int exitCode, QProcess::ExitStatus exitStatus)

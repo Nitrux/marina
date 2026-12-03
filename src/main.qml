@@ -27,6 +27,8 @@ Window
                  dockModel.dockWidth > 0
                  ? Math.max(dockModel.dockWidth, naturalWidth)
                  : naturalWidth)
+    property bool inputRegionHidden: false
+    readonly property int launcherTransitionDuration: 220
     readonly property int expandedHeight: dockModel.dockHeight
                                                + (dockModel.autoHide ? dockModel.edgeMargin : 0)
     property real hiddenOffset: dockExpanded ? 0 : expandedHeight
@@ -37,9 +39,9 @@ Window
 
 
     visible: false
-    width: Math.round(presentationWidth)
-    minimumWidth: Math.round(presentationWidth)
-    maximumWidth: Math.round(presentationWidth)
+    width: availableWidth
+    minimumWidth: availableWidth
+    maximumWidth: availableWidth
     height: Math.round(presentationHeight)
     minimumHeight: Math.round(presentationHeight)
     maximumHeight: Math.round(presentationHeight)
@@ -50,16 +52,40 @@ Window
     Component.onCompleted:
     {
         root.contentItem.clip = true
-        autoHideInputController.setInputRegion(root, false)
+        root.setDockInputRegion(false)
         if (dockModel.autoHide && !dockHover.hovered)
             hideTimer.restart()
     }
 
-    onWidthChanged: if (!dockExpanded && dockModel.autoHide)
-        autoHideInputController.setInputRegion(root, true)
+    function setDockInputRegion(hidden)
+    {
+        inputRegionHidden = hidden
+        updateInputRegion()
+    }
 
-    onHeightChanged: if (!dockExpanded && dockModel.autoHide)
-        autoHideInputController.setInputRegion(root, true)
+    function updateInputRegion()
+    {
+        autoHideInputController.setInputRegion(root, inputRegionHidden,
+                                              Qt.rect(dockBackground.x, 0,
+                                                      dockBackground.width, root.height))
+    }
+
+    // Keep launcher changes inside a stable layer surface; only its input area follows the dock.
+    onPresentationWidthChanged: Qt.callLater(root.updateInputRegion)
+
+    onWidthChanged:
+    {
+        if (!dockExpanded && dockModel.autoHide)
+            inputRegionHidden = true
+        Qt.callLater(root.updateInputRegion)
+    }
+
+    onHeightChanged:
+    {
+        if (!dockExpanded && dockModel.autoHide)
+            inputRegionHidden = true
+        Qt.callLater(root.updateInputRegion)
+    }
 
     onTransientSurfaceCountChanged:
     {
@@ -87,7 +113,7 @@ Window
             {
                 if (!running && !root.dockExpanded)
                 {
-                    autoHideInputController.setInputRegion(root, true)
+                    root.setDockInputRegion(true)
                 }
             }
         }
@@ -97,7 +123,7 @@ Window
     {
         if (dockExpanded)
         {
-            autoHideInputController.setInputRegion(root, false)
+            root.setDockInputRegion(false)
         }
     }
 
@@ -110,7 +136,7 @@ Window
             if (hovered)
             {
                 root.autoHideExpanded = true
-                autoHideInputController.setInputRegion(root, false)
+                root.setDockInputRegion(false)
                 hideTimer.stop()
             }
             else if (dockModel.autoHide
@@ -152,7 +178,7 @@ Window
                 root.launcherShortcutWasHidden = !root.dockExpanded
                 root.autoHideExpanded = true
                 hideTimer.stop()
-                autoHideInputController.setInputRegion(root, false)
+                root.setDockInputRegion(false)
             }
             else if (root.launcherShortcutWasHidden
                      && dockModel.autoHide
@@ -178,7 +204,7 @@ Window
         function onAutoHideChanged()
         {
             root.autoHideExpanded = true
-            autoHideInputController.setInputRegion(root, false)
+            root.setDockInputRegion(false)
             hideTimer.stop()
             if (dockModel.autoHide
                 && !dockHover.hovered
@@ -190,7 +216,7 @@ Window
     Maui.WindowBlur
     {
         view: root
-        geometry: Qt.rect(0, 0, root.width,
+        geometry: Qt.rect(dockBackground.x, 0, dockBackground.width,
                          Math.max(1, root.height
                                   - (root.dockExpanded && dockModel.autoHide
                                      ? dockModel.edgeMargin
@@ -201,7 +227,12 @@ Window
 
     Rectangle
     {
-        anchors.fill: parent
+        id: dockBackground
+
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: root.presentationWidth
         opacity: 1
         transform: Translate { y: root.hiddenOffset }
         Maui.Theme.colorSet: Maui.Theme.Header
@@ -221,7 +252,10 @@ Window
     {
         id: dockViewport
 
-        anchors.fill: parent
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: dockBackground.left
+        anchors.right: dockBackground.right
         transform: Translate { y: root.hiddenOffset }
         anchors.leftMargin: 10
         anchors.rightMargin: 10
@@ -278,6 +312,14 @@ Window
                     required property int activeWindowIndex
                     required property bool floating
                     required property int messageCount
+                    required property bool removing
+                    property real presence: 0
+                    Component.onCompleted:
+                    {
+                        presence = Qt.binding(function() { return removing ? 0 : 1 })
+                        if (removing)
+                            Qt.callLater(dockModel.finishRemoval, appId)
+                    }
                     required property bool separatorBefore
                     property real dragOffset: 0
                     property bool hoverSuppressed: false
@@ -298,16 +340,34 @@ Window
                     readonly property real separatorBuffer:
                         separatorBefore && index > 0 ? Maui.Style.space.small : 0
 
-                    Layout.preferredWidth: dockModel.iconSize + 8
-                    Layout.leftMargin: separatorBuffer
+                    Layout.preferredWidth: (dockModel.iconSize + 8) * presence
+                    Layout.leftMargin: separatorBuffer * presence
+                    Layout.rightMargin: -dockContent.spacing * (1 - presence)
+                    opacity: presence
+                    enabled: !removing
                     Layout.preferredHeight: root.height - 8
                     scale: visuallyHovered ? 1.12 : 1.0
                     z: visuallyHovered ? 2 : 1
                     transform: Translate { x: launcher.dragOffset }
 
+                    Behavior on presence
+                    {
+                        NumberAnimation
+                        {
+                            duration: root.launcherTransitionDuration
+                            easing.type: Easing.InOutCubic
+                            onRunningChanged:
+                            {
+                                if (!running && launcher.removing && launcher.presence === 0)
+                                    Qt.callLater(dockModel.finishRemoval, launcher.appId)
+                            }
+                        }
+                    }
+
                     ToolSeparator
                     {
                         visible: launcher.separatorBefore && launcher.index > 0
+                        opacity: launcher.presence
                         orientation: Qt.Vertical
                         parent: separatorLayer
                         x:
@@ -354,6 +414,14 @@ Window
                              ? Qt.alpha(Maui.Theme.textColor, 0.08)
                              : "transparent"
                     radius: Maui.Style.radiusV
+                    Behavior on color
+                    {
+                        ColorAnimation
+                        {
+                            duration: root.launcherTransitionDuration
+                            easing.type: Easing.InOutCubic
+                        }
+                    }
                 }
 
                 Maui.IconItem
@@ -516,7 +584,11 @@ Window
 
                             Behavior on width
                             {
-                                NumberAnimation { duration: 120 }
+                                NumberAnimation
+                                {
+                                    duration: root.launcherTransitionDuration
+                                    easing.type: Easing.InOutCubic
+                                }
                             }
                         }
                     }
@@ -547,7 +619,7 @@ Window
                     }
                 }
 
-                ToolButton
+                Maui.Badge
                 {
                     id: messageCountBadge
 
@@ -558,20 +630,8 @@ Window
                     text: launcher.messageCount > 99
                           ? "99+"
                           : String(launcher.messageCount)
-                    display: ToolButton.TextOnly
-                    hoverEnabled: false
-                    focusPolicy: Qt.NoFocus
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    ToolTip.visible: false
-                    ToolTip.text: ""
+                    enabled: false
                     Maui.Controls.status: Maui.Controls.Negative
-
-                    background: Rectangle
-                    {
-                        color: Maui.Theme.negativeBackgroundColor
-                        radius: Maui.Style.radiusV
-                    }
                 }
 
                 MouseArea
