@@ -631,6 +631,7 @@ Window
                           ? "99+"
                           : String(launcher.messageCount)
                     enabled: false
+                    padding: Maui.Style.space.tiny / 2
                     Maui.Controls.status: Maui.Controls.Negative
                 }
 
