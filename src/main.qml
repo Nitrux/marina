@@ -373,13 +373,28 @@ Window
                         x:
                         {
                             const previous = launcherRepeater.itemAt(launcher.index - 1)
-                            const currentPoint = launcher.mapToItem(separatorLayer, 0, 0)
+                            // Coordinate mapping does not track the layout properties it reads internally.
+                            const layoutGeometry = [dockContent.x, dockViewport.x,
+                                                    dockViewport.contentX, separatorLayer.x,
+                                                    launcher.x, launcher.width, launcher.dragOffset,
+                                                    previous ? previous.x : 0,
+                                                    previous ? previous.width : 0,
+                                                    previous ? previous.dragOffset : 0]
+                            const currentPoint = dockContent.mapToItem(separatorLayer,
+                                    launcher.x + launcher.dragOffset, launcher.y)
                             const previousPoint = previous
-                                    ? previous.mapToItem(separatorLayer, previous.width, 0)
+                                    ? dockContent.mapToItem(separatorLayer,
+                                            previous.x + previous.width + previous.dragOffset, previous.y)
                                     : currentPoint
                             return ((currentPoint.x + previousPoint.x) / 2) - (width / 2)
                         }
-                        y: launcher.mapToItem(separatorLayer, 0, 0).y + 10
+                        y:
+                        {
+                            const layoutGeometry = [dockContent.y, dockViewport.y,
+                                                    dockViewport.contentY, separatorLayer.y,
+                                                    launcher.y, launcher.height]
+                            return dockContent.mapToItem(separatorLayer, launcher.x, launcher.y).y + 10
+                        }
                         width: leftPadding + 1 + rightPadding
                         height: Math.max(1, launcher.height - 20)
                         z: 3
