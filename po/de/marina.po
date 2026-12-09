@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the marina package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: marina\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/marina/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: TolkTolk\n"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["dfbf58b0d8be1a67b02c3e090906c50b407ae3e6e0bb64f684d326aebabc41af",
+# "contextual:885506f5ef568cbdda1502e9413ccc4d5a7d212d1fba9c4803858ffa6f5cc89a"]]
+#: src/main.qml:737
+msgid "%1 actions"
+msgstr "Aktionen für %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["44b3787a506f6c7f4dfd2a1682cd5a83f47d6ca9a5388f4e64e7f61e56a226ff",
+# "contextual:d31c3a4b44f831a5bfd30fef4c4de514608b72f379d7cc8b77bda926695ea584"]]
+#: src/main.qml:896
+msgid "Close Window"
+msgstr "Schließen Fenster"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:801f2dfd800b7bbc2cfcd00471743721443e14a10cbedc3c74bfa49ced6c8a58"]]
+#: src/main.cpp:176 src/main.qml:50
+msgid "Marina"
+msgstr "Marina"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c3ebd4d13ca334f0e2236390412305071ac976f088f2d5b11a05e263100ceb97",
+# "contextual:2656ecea94eb88f8ab5b4545123603781d89c48597ab7f5194944e83995131c0"]]
+#: src/main.qml:852
+msgid "Open New Window"
+msgstr "Neues Fenster öffnen"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["549d02aa40a267aa50769f79ea06fba8c7b8c415b5db98c3a4a4a4f21bf444a5",
+# "contextual:25d058cbf3e93af218816389fb94585b486ee1ac2406b1f112fba6f022d9da36"]]
+#: src/main.qml:867
+msgid "Pin Launcher"
+msgstr "Launcher befestigen"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7c4ae1790b300bc5f8e7e53177bf1406ed14091b2ac3036d6f9ca584fe076d3c",
+# "contextual:b74471cad14b789fa4c6a7a107f4307e235ca9bec5c775f1d922e17bca088d33"]]
+#: src/main.qml:882
+msgid "Tile Window"
+msgstr "Fenster anordnen"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f64be5d644724e42ce826e6d48db7b3482a28fec719e828ec70bf0e406b734c3",
+# "contextual:737ea45c5c7dcf6af99ef8847ecb9be454d1ab7aea1dc90349c47f5a84fb8d54"]]
+#: src/main.qml:866
+msgid "Unpin Launcher"
+msgstr "Launcher entfestigen"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5eb504ac72e7bbb4e4a41460a7eea965d1ef099f1dacefc678a4d1a3127e72ec",
+# "contextual:029afb5660119cbead2de5ef5acde3d7ab2baf84cdaa037385f4ea424a7fff54"]]
+#: src/main.qml:883
+msgid "Untile Window"
+msgstr "Fenster entanordnen"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6f96e4307311802a8c8c6af403973bed3ae62dbef0e4637b26d80fb251ab3486",
+# "contextual:711a72d4e8cc3720188479663370355889896f35203d3bfd57335266174296ce"]]
+#: src/main.cpp:178
+msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
+msgstr ""
+"Arbeitsplatzdock für Nitrux, entwickelt mit MauiKit und LayerShell-Qt."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
+# "contextual:d44690036a7379b1bf80490f9e6c97c76b13fa0dd811822fdd179f13faabee5a"]]
+#: src/main.cpp:180
+msgid "© %1 Nitrux Latinoamericana S.C."
+msgstr "© %1 Nitrux Latinoamericana S.C."

@@ -1,0 +1,106 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the marina package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: marina\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/marina/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: TolkTolk\n"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4e75c0cb74b6fbb2bd37233159634e9b1223b8345d0ae805f3e1f6bc91153fb1",
+# "contextual:71f7e9c3277b5eb0ba144813af45cd378e00525cf50dad1776a9222b37ef9e25"]]
+#: src/main.qml:737
+msgid "%1 actions"
+msgstr "Acciones %1"
+
+# Machine translated by TolkTolk.
+#: src/main.qml:896
+msgid "Close Window"
+msgstr "Cerrar ventana"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
+#: src/main.cpp:176 src/main.qml:50
+msgid "Marina"
+msgstr "Marina"
+
+# Machine translated by TolkTolk.
+#: src/main.qml:852
+msgid "Open New Window"
+msgstr "Abrir nueva ventana"
+
+# Machine translated by TolkTolk.
+#: src/main.qml:867
+msgid "Pin Launcher"
+msgstr "Pin Launcher"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["53eb6a6d279db408631db403643f9b2eac03076abf7fb3e4df2964d8b387eaca",
+# "contextual:fdd5bff2718b188192fbd6d5081a9756157c4329479f23c219a8db87bc685219"]]
+#: src/main.qml:882
+msgid "Tile Window"
+msgstr "Organizar Ventanas"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e7bc6913bb28b9130dc81ed85eb0df0309550e1a5c2a0ee5bef43ba91df970df",
+# "contextual:48da1b64316fc3746e166df81e01310c2bebcbaef9cc537301b77e659287342e"]]
+#: src/main.qml:866
+msgid "Unpin Launcher"
+msgstr "Desanclar lanzador"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["342baaa20b6eb47f144e3074d541542472766ddbf2e1e3209c250dd779025eaa",
+# "contextual:f7ad1ceb4e34c211946491a5541395cf74ec5d91ab35ac73d44117e913feaf84"]]
+#: src/main.qml:883
+msgid "Untile Window"
+msgstr "Desplegar ventana"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c18d52eab7a69b83b12d23bda9abdf29d4156096653cfed8c1baebd1362b7f80",
+# "contextual:dbd375c9f3d0ada2442880c5a8418bb6024707fb0bfbbf5a7fb19c7158c50356"]]
+#: src/main.cpp:178
+msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
+msgstr ""
+"Muelle de trabajo basado en QML diseñado para Nitrux. Construido con MauiKit"
+" y LayerShell-Qt. Gestión precisa del espacio y configuración de múltiples "
+"salidas. Integración con Hyprland para seguir, agrupar y alternar entre "
+"ventanas abiertas en todos los muelles de trabajo mediante actualizaciones "
+"basadas en eventos. Detección automática del lanzador XDG, capacidad de "
+"arrastrar y reordenar, desplazamiento horizontal, ocultación opcional y "
+"controles estándar con el ratón. Indicadores de mensajes no leídos para las "
+"aplicaciones fijadas, que también muestran el número de entradas en el "
+"lanzador, incluyendo clientes de mensajería compatibles. Selección sencilla "
+"de aplicaciones fijadas mediante atajos."
+
+# Machine translated by TolkTolk.
+#: src/main.cpp:180
+msgid "© %1 Nitrux Latinoamericana S.C."
+msgstr "© %1 Nitrux Latinoamericana S.C."
