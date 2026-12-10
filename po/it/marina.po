@@ -21,79 +21,79 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["603cff3b12b222ac10d76f2c76986363663e04eecc35cf7787c8f4b09b38f858",
-# "contextual:12e3430eed4c389d0aa0acbbf5e8d167ba0d550ba27efb89be6dbb81525404b4"]]
+# "contextual:4bf41452caed6d6e2fea3d7cad9a54cd9cfd7c4f73d4b0a86c9d8b4d98def0ca"]]
 #: src/main.qml:737
 msgid "%1 actions"
 msgstr "Azioni %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e401861324c0e7451f7c450f80fa658c35272145d33df8905c4a815265087571",
-# "contextual:25c65d3135ec3b5fa2abcf5153188d021397e6f10e5c17e31950ae68a23be469"]]
+# [["44698034cabac93bc12b57b976b17fb2943a1a0485c6d59d245cf3c3663f9fd2",
+# "contextual:133b186471367bb1961a6f91b9d05bf9b38d1919d86eab37411bb69bbb58041a"]]
 #: src/main.qml:896
 msgid "Close Window"
-msgstr "Chiudi finestra"
+msgstr "Chiudi Finestra"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:b33188e4412f2cb97a6c2cb68829dbdb4af593108a3aa9364d5336dd2fafd3ab"]]
+# "contextual:3d105930107e3cba2e580ef423ae1f3552289ac99cec0908ff8e85990b4f83ae"]]
 #: src/main.cpp:176 src/main.qml:50
 msgid "Marina"
 msgstr "Marina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["4209ecb755123d8ebfa2b762766e9b15365d608b4f387a169dd2e89b4bbfb863",
-# "contextual:b003edd1d5edb37270c6bacab422ed821633cd710e11060d2d3fc1d4e7f043ec"]]
+# [["e81c08b3515b9cfce09dfa9a1637dca33e8eb7e7f5a908d0adb65444edff353c",
+# "contextual:bbeb62600e01baf54ad983eec64e82c0839aa340690a4f7516f422a90cf7c00f"]]
 #: src/main.qml:852
 msgid "Open New Window"
-msgstr "Apri nuova finestra"
+msgstr "Apri una nuova finestra"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["4667e733311d1666126788663375b79527d368871552e1468ec86fc23f8c5afb",
-# "contextual:8440946d5520295e303eea5842e87aefb83fb21a6745e228b1159e0298c46906"]]
+# [["387ed1ec68075c5d4fb8f8260683d7e3f4803b177fe24292b466e727213bded4",
+# "contextual:3073d2982bf0fb2ba46ef0f7d38af93a097c0b015446b3204a58d526f8315598"]]
 #: src/main.qml:867
 msgid "Pin Launcher"
-msgstr "Innestala lanciatore"
+msgstr "Attaccare il lanciatore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["bbe39b3a4857c7d503da469ffe5bc653a27288fbdd4f13f9660b71be456db665",
-# "contextual:99828e2a6acfd57addd3443c7b4e512b2b4b534aae3d02eabb921585e7ddb379"]]
+# [["3ab10add35c45b4a6ea2c26c0bddae7944a393bf88ae2579a8293239b6655761",
+# "contextual:11470e3c7aa1aa489b571cafd2a1927940d406c03c5af9359943eccbbcfb8820"]]
 #: src/main.qml:882
 msgid "Tile Window"
-msgstr "Metti in griglia finestra"
+msgstr "Infilare nella barra delle applicazioni"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5e359dcd4630b5eed98101117cb7d59e172623342165e2a7477877fddf6cdf9a",
-# "contextual:aa80545612f0eb9993f7aeb1509500dbab6bdb3029dd52c0c2aa392941ba1893"]]
+# [["fefa9b915ad3db87a4a6fbdf7aecfb2754ee3c8ee6f9674f0a8d77e01c31afdd",
+# "contextual:9522f4ea26f579c45e535ea9473dc055cfebbf093cf2d3822d1e736f956137f4"]]
 #: src/main.qml:866
 msgid "Unpin Launcher"
-msgstr "Disinnesta lanciatore"
+msgstr "Disattiva il lanciatore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["04f6a7d2064b72426892ddefb096476f5bb07d2f5b82b290ecb62923d43912a7",
-# "contextual:da36d5ff650b25d65ec678e48ae57158268180a1727bce40b05bd6a6a064f3d1"]]
+# [["b65c713bd1783a98617b890021fefcda7c0c929bc6f134270325e5ef41136106",
+# "contextual:d0f3bfd3e92d4a4e652da8beec05c72c28d14e929e0694a80b7ae58a4124fcf9"]]
 #: src/main.qml:883
 msgid "Untile Window"
-msgstr "Disgriglia finestra"
+msgstr "Disattiva la vetrina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a5ad6aeafe64f4f7a141eef9dee4e2337e3eeee37901acc01a0d7e17786cda3b",
-# "contextual:1e5799bb09a9e46aadaadb7f4a6a17c3fe4fa3ca176f94851027ac66b5d2fce8"]]
+# [["0efd7b6734e534f65a52e7a8ba72009a1198f3f1a080c46dcd09b4c95dfdc6db",
+# "contextual:976f1f0d8f61c7d773cc97928e8102cb3067805c9abc8cfc2ba2c158dda77d34"]]
 #: src/main.cpp:178
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
-msgstr "Barra di lavoro per Nitrux costruita con MauiKit e LayerShell-Qt."
+msgstr "Barra di lavoro per Nitrux realizzata con MauiKit e LayerShell-Qt."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:ba3ea837c3998513838376459e5a8a13523821458319608f5414e33de7e82172"]]
+# "contextual:dc92f393c2243d217e1c37dfe1bb8fb378f2bde8e5b045e849087d837bae947b"]]
 #: src/main.cpp:180
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."

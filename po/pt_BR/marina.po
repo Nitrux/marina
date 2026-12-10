@@ -21,7 +21,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0f466edbad306eb96c35803702c2ab358fd5374a2af43f70c30216bc882982c7",
-# "contextual:902dd612891662807a7ac38c3ef7c6b5c3f9cd0fad84e9f2a25cd6f50393e8da"]]
+# "contextual:1ee1dec1813a861918a7e074d338a027fbe34e6a5024e41d6570fd331e45219f"]]
 #: src/main.qml:737
 msgid "%1 actions"
 msgstr "Ações %1"
@@ -29,7 +29,7 @@ msgstr "Ações %1"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["46ff37c4de85381ac22969ecad5d03c30d69e865cb2f38fad031f0b01c01bd96",
-# "contextual:638306ec02fc800efa787976c4578c41f3b29efd47bda6fa0e6905ef2fd53462"]]
+# "contextual:ef5fa6c50cb3824d56264bed21d627cfa05a78049682c9376f33932da1aa166f"]]
 #: src/main.qml:896
 msgid "Close Window"
 msgstr "Fechar Janela"
@@ -37,7 +37,7 @@ msgstr "Fechar Janela"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:c485328ec1f2a45683958d6a6cfb0a67ffe6ec86fd8190506e43f63abb642623"]]
+# "contextual:229239a9e9d6f14363a28840367f8b64b6f20af8d992c63103dded19d226a6bd"]]
 #: src/main.cpp:176 src/main.qml:50
 msgid "Marina"
 msgstr "Marina"
@@ -45,7 +45,7 @@ msgstr "Marina"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["bb7aea17d444038bf621b3620460bd12b1840a5beca8fb600149274259ec8b1e",
-# "contextual:612587bd120781d8d0975e4e45b72e366e4679390077b9fcc4e8423d6f131581"]]
+# "contextual:81b3039af0526b46a1b06833cc05c13c2491736c9afef4fb757a57ae0f68d3a0"]]
 #: src/main.qml:852
 msgid "Open New Window"
 msgstr "Abrir Nova Janela"
@@ -53,39 +53,39 @@ msgstr "Abrir Nova Janela"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0fe622c4303046168167853091aa85a3f2d71c258146442d8a13a6fd44e22a3f",
-# "contextual:0b5b6b212a9c2cfc24afa0d14104825fe951a3c380ec3a6dc7a6e5680fecfa26"]]
+# "contextual:cd91d9b973057f7710917d971536e2145e9be21433bd033fd0fd80680b95112e"]]
 #: src/main.qml:867
 msgid "Pin Launcher"
 msgstr "Fixar Lançador"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["40a83bcaa40cad8b751ecff92d10b465df8f90805851ac5f54069e0a7e78e210",
-# "contextual:e3ca80f385bdc9fc05e87162400d4984eaa74a4f4f8b7a5a9b2c9f3b821fdd6f"]]
+# [["ce0447de8c75f4911cade2289ea03901755f2f3cae50d933c084271d8b88b739",
+# "contextual:c30f9706dfb9d93bdee13e3c0eef69b4792f68dff339ac9dd2d0b0f637a1baa9"]]
 #: src/main.qml:882
 msgid "Tile Window"
-msgstr "Arrumar Janela"
+msgstr "Janela em Mosaico"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2e217e707107bf91f6dfda75b375e8b6185dd842b043403f834934433573f303",
-# "contextual:f785bdb115a0946c977f814f5cba7e997adc88261f42bbd372df48426e1a43a2"]]
+# [["6542602fb745662a89f1810da679bed23ac0eed5d4060a0df71314bcf5bd3fa9",
+# "contextual:80d49abd14e43c06743ac9a91fbd91a5c4d8b66dcf6924756e77be5f4576d82c"]]
 #: src/main.qml:866
 msgid "Unpin Launcher"
-msgstr "Desfixar Lançador"
+msgstr "Despinhar Lançador"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["9a1c1c75a25de67b18c3d2a5944c6b204a9b2fc149ab5822412388bbb30f03f2",
-# "contextual:8a0507d07b13af903f650a429269f19fb87d944a062d20e71d346fe0b57694e0"]]
+# [["bacdddd6ec514ce2865f2a5d64659d54c2c8b8c87a99ee1fa83238625b1e654e",
+# "contextual:9116f7a3e1a4cf36467cb6a3530f330bea5c31467737ace5f9878c91a46aa2dd"]]
 #: src/main.qml:883
 msgid "Untile Window"
-msgstr "Desarrumar Janela"
+msgstr "Desativar Janela"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f355655b8d6e19c989742d69102c4e29043972ecdd490968fe3ce0ffe9876030",
-# "contextual:73fa362c40396cfcc63ef31be1bffc9c292707e5b9af9c373062813454e13e4d"]]
+# "contextual:3cdec8d572f8c374943332d300222d88bff35f6d4217384dc047392846583861"]]
 #: src/main.cpp:178
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
 msgstr ""
@@ -94,7 +94,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:d0e1b66273b7ef982710c6dc818007f5ce2ea62cf5e0cc091a1de510a70a54db"]]
+# "contextual:fbdacb002c1854a2dc4878ed5023f03bc18c8f4abad11da469bb8731a8fbf28c"]]
 #: src/main.cpp:180
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."
