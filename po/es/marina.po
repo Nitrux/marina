@@ -35,14 +35,15 @@ msgid "Close Window"
 msgstr "Cerrar ventana"
 
 # Machine translated by TolkTolk.
-#
-#
+# 
+# 
+# 
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
 # "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
+# "contextual:1e3e35d24175baf836416ccefe89220f10ed9baffb5db7d3c6fac80ce238f107"]]
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
 # "contextual:1e3e35d24175baf836416ccefe89220f10ed9baffb5db7d3c6fac80ce238f107"]]
