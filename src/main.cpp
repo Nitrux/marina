@@ -88,7 +88,7 @@ void configureLayerShellWindow(QWindow *window, DockModel *model, bool activeScr
     if (!layerWindow)
         return;
 
-    layerWindow->setScope(QStringLiteral("org.maui.marina"));
+    layerWindow->setScope(QStringLiteral("org.nitrux.marina"));
     layerWindow->setKeyboardInteractivity(
         LayerShellQt::Window::KeyboardInteractivityNone);
     layerWindow->setWantsToBeOnActiveScreen(activeScreen);
@@ -139,9 +139,9 @@ int main(int argc, char *argv[])
     application.setApplicationName(QStringLiteral("marina"));
     application.setApplicationDisplayName(QStringLiteral("Marina"));
     application.setApplicationVersion(QStringLiteral("0.0.2"));
-    application.setDesktopFileName(QStringLiteral("org.maui.marina"));
-    application.setOrganizationName(QStringLiteral("Maui"));
-    application.setOrganizationDomain(QStringLiteral("maui.org"));
+    application.setDesktopFileName(QStringLiteral("org.nitrux.marina"));
+    application.setOrganizationName(QStringLiteral("Nitrux"));
+    application.setOrganizationDomain(QStringLiteral("nitrux.org"));
     application.setWindowIcon(QIcon::fromTheme(QStringLiteral("user-desktop")));
 
     QString instanceDirectory =
@@ -158,7 +158,7 @@ int main(int argc, char *argv[])
     }
 
     QLockFile instanceLock(
-        QDir(instanceDirectory).filePath(QStringLiteral("org.maui.marina.lock")));
+        QDir(instanceDirectory).filePath(QStringLiteral("org.nitrux.marina.lock")));
     if (!instanceLock.tryLock())
     {
         if (instanceLock.error() == QLockFile::LockFailedError)
@@ -180,8 +180,8 @@ int main(int argc, char *argv[])
         i18n("© %1 Nitrux Latinoamericana S.C.", QString::number(QDate::currentDate().year())));
     aboutData.setHomepage(QStringLiteral("https://github.com/Nitrux/marina"));
     aboutData.setBugAddress(QByteArrayLiteral("https://github.com/Nitrux/marina/issues"));
-    aboutData.setDesktopFileName(QByteArrayLiteral("org.maui.marina"));
-    aboutData.setOrganizationDomain(QByteArrayLiteral("org.maui.marina"));
+    aboutData.setDesktopFileName(QByteArrayLiteral("org.nitrux.marina"));
+    aboutData.setOrganizationDomain(QByteArrayLiteral("org.nitrux.marina"));
     aboutData.setProgramLogo(application.windowIcon());
     KAboutData::setApplicationData(aboutData);
 

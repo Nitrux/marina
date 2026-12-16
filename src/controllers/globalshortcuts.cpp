@@ -90,7 +90,7 @@ namespace Marina
 {
 namespace
 {
-constexpr auto kApplicationId = "org.maui.marina";
+constexpr auto kApplicationId = "org.nitrux.marina";
 constexpr auto kHoldShortcutId = "launcher-hold";
 constexpr int kLauncherShortcutCount = 10;
 constexpr int kDefaultLauncherHoldDelay = 3000;

@@ -51,13 +51,13 @@ find_package(LayerShellQt 6.0 REQUIRED)
 find_package(Wayland REQUIRED COMPONENTS Client)
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/org.maui.marina.desktop.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/org.maui.marina.desktop"
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/org.nitrux.marina.desktop.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/org.nitrux.marina.desktop"
     @ONLY)
 
 add_subdirectory(src)
 
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.maui.marina.desktop"
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.nitrux.marina.desktop"
     DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
 
 if(NOT TARGET uninstall)
