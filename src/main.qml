@@ -507,7 +507,7 @@ Window
 
                             context.beginPath()
                             context.lineWidth = lineWidth
-                            context.strokeStyle = Maui.Theme.alternateBackgroundColor
+                            context.strokeStyle = Maui.Theme.textColor
                             context.arc(center,
                                         center,
                                         radius,
