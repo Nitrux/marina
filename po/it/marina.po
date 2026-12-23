@@ -21,32 +21,32 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["603cff3b12b222ac10d76f2c76986363663e04eecc35cf7787c8f4b09b38f858",
-# "contextual:4bf41452caed6d6e2fea3d7cad9a54cd9cfd7c4f73d4b0a86c9d8b4d98def0ca"]]
-#: src/main.qml:737
+# "contextual:27c8ec4d80b5b27e1ebe8b76d82ab1aed75fee1de9bf35221dc12fd9bf662b01"]]
+#: src/main.qml:825
 msgid "%1 actions"
 msgstr "Azioni %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["44698034cabac93bc12b57b976b17fb2943a1a0485c6d59d245cf3c3663f9fd2",
-# "contextual:133b186471367bb1961a6f91b9d05bf9b38d1919d86eab37411bb69bbb58041a"]]
-#: src/main.qml:896
+# "contextual:fbe6750a58b734a331463bf5099159898caf9d84b4719d31f239e02dd347fbf1"]]
+#: src/main.qml:984
 msgid "Close Window"
 msgstr "Chiudi Finestra"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:3d105930107e3cba2e580ef423ae1f3552289ac99cec0908ff8e85990b4f83ae"]]
-#: src/main.cpp:176 src/main.qml:50
+# "contextual:52a22bad4483d55535619fcfa693aac9f481eeb86ab49f501449e40476be687b"]]
+#: src/main.cpp:196 src/main.qml:51
 msgid "Marina"
 msgstr "Marina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e81c08b3515b9cfce09dfa9a1637dca33e8eb7e7f5a908d0adb65444edff353c",
-# "contextual:bbeb62600e01baf54ad983eec64e82c0839aa340690a4f7516f422a90cf7c00f"]]
-#: src/main.qml:852
+# "contextual:5ede5525697ebda10c187cba9ff3b896b4cd7c4277df5948c46b79f03d797775"]]
+#: src/main.qml:940
 msgid "Open New Window"
 msgstr "Apri una nuova finestra"
 
@@ -54,23 +54,23 @@ msgstr "Apri una nuova finestra"
 # TolkTolk records:
 # [["387ed1ec68075c5d4fb8f8260683d7e3f4803b177fe24292b466e727213bded4",
 # "contextual:3073d2982bf0fb2ba46ef0f7d38af93a097c0b015446b3204a58d526f8315598"]]
-#: src/main.qml:867
+#: src/main.qml:955
 msgid "Pin Launcher"
-msgstr "Attaccare il lanciatore"
+msgstr "Fissa il lanciatore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3ab10add35c45b4a6ea2c26c0bddae7944a393bf88ae2579a8293239b6655761",
 # "contextual:11470e3c7aa1aa489b571cafd2a1927940d406c03c5af9359943eccbbcfb8820"]]
-#: src/main.qml:882
+#: src/main.qml:970
 msgid "Tile Window"
-msgstr "Infilare nella barra delle applicazioni"
+msgstr "Finestra affiancata"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["fefa9b915ad3db87a4a6fbdf7aecfb2754ee3c8ee6f9674f0a8d77e01c31afdd",
-# "contextual:9522f4ea26f579c45e535ea9473dc055cfebbf093cf2d3822d1e736f956137f4"]]
-#: src/main.qml:866
+# "contextual:46db1c623a1a0c533fcf6c5f0b799e2149fa853cd2476d88fd0d376b3bb726b1"]]
+#: src/main.qml:954
 msgid "Unpin Launcher"
 msgstr "Disattiva il lanciatore"
 
@@ -78,22 +78,22 @@ msgstr "Disattiva il lanciatore"
 # TolkTolk records:
 # [["b65c713bd1783a98617b890021fefcda7c0c929bc6f134270325e5ef41136106",
 # "contextual:d0f3bfd3e92d4a4e652da8beec05c72c28d14e929e0694a80b7ae58a4124fcf9"]]
-#: src/main.qml:883
+#: src/main.qml:971
 msgid "Untile Window"
-msgstr "Disattiva la vetrina"
+msgstr "Finestra flottante"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0efd7b6734e534f65a52e7a8ba72009a1198f3f1a080c46dcd09b4c95dfdc6db",
-# "contextual:976f1f0d8f61c7d773cc97928e8102cb3067805c9abc8cfc2ba2c158dda77d34"]]
-#: src/main.cpp:178
+# "contextual:065451531133c38796c616fd3a51809d7c5bebc03e081e2e983548eab603c99b"]]
+#: src/main.cpp:198
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
 msgstr "Barra di lavoro per Nitrux realizzata con MauiKit e LayerShell-Qt."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:dc92f393c2243d217e1c37dfe1bb8fb378f2bde8e5b045e849087d837bae947b"]]
-#: src/main.cpp:180
+# "contextual:ecb74755429151ae010d4d1a51e1ccfbcd144beb20e109acce932a665445a361"]]
+#: src/main.cpp:200
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."

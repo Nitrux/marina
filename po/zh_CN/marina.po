@@ -20,57 +20,57 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["c9d41edd984d6e511d03f362bdb7ffc81f6aa43a0ff20f66dfff767ecea24975",
-# "contextual:6da67712260e368546aa91c2791d4f32833ae3146af6698d60c1ae74ed52defb"]]
-#: src/main.qml:737
+# [["718bae36f7b0aab7b46d23bd7e9d02d2cdab5e1313c75fe0925fa52c55bfcb5f",
+# "contextual:4e3147e7f23c34c5d493fb587d29deedce1c8a4a222c1f2036f7c0ac71f24614"]]
+#: src/main.qml:825
 msgid "%1 actions"
-msgstr "%1 操作菜单"
+msgstr "%1 这些操作"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1ae6b0a0f8266382ef7b04a4cef81f8efd425754f82636250305862c9829cd86",
-# "contextual:6f68606ff415f090ed6247c5940fb135e9bd8d51e0183c308f4417c2147a287b"]]
-#: src/main.qml:896
+# "contextual:59b9daefda783c743a2b1ad9f83e60d63ee4e1d85ec2d594896fe89fbc557b51"]]
+#: src/main.qml:984
 msgid "Close Window"
 msgstr "关闭窗口"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:2a872ad284952613edc5fb1f00346f7afa327afdc69cddce1c262fabaea3cd02"]]
-#: src/main.cpp:176 src/main.qml:50
+# "contextual:6b9de44a5b1260d9b4ce85940f57354e1f0c1ddb066f4e5fe5dbfeefcf22e160"]]
+#: src/main.cpp:196 src/main.qml:51
 msgid "Marina"
 msgstr "Marina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2afbcb644e777d95ce207653b17f1c1d5c424cdfb81d95ff89692d0fe906b177",
-# "contextual:908d176d0c3593da2d268c2ad2c0d619a8d00be532896c284a1ca60fa68298bd"]]
-#: src/main.qml:852
+# "contextual:f4ec82bb2744f100abe97807cb4f84528cbf52c21552caca796a0b9d1ecd71a7"]]
+#: src/main.qml:940
 msgid "Open New Window"
 msgstr "打开新窗口"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ca2db7a55d79b0976eea248c1fa9d22c3731b96ebf5e9905e4f3267e95914abe",
-# "contextual:219acca15c8ce50a8efd8f7e9d460c7014019e7bfcc7fde59a84cac45bc512c3"]]
-#: src/main.qml:867
+# "contextual:ae1d270010e1adc96f0a997fd749f80453c3f392364806a594b6cbf5e7493ecb"]]
+#: src/main.qml:955
 msgid "Pin Launcher"
 msgstr "固定启动器"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c75e084e031cf0139ae85cf93d7bfa29df8247ef545f739668db922e40924587",
-# "contextual:df203c0a249f7684881a4aa39c54367f00940547c22418483d54e281e7fb7817"]]
-#: src/main.qml:882
+# "contextual:7e3eb6273091674c6911c4bf7cdb43f38a0e862ab309b7198e0b4b3cc960dc8d"]]
+#: src/main.qml:970
 msgid "Tile Window"
 msgstr "平铺窗口"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f9f445ff41c93f5575fa39ea6a58e4af239bcf4504f95b0e592a7b05cab89028",
-# "contextual:0b284aec0eb3b6373242131d43bb723ca37eb6198f716aaf4e4a1638c723aaf4"]]
-#: src/main.qml:866
+# "contextual:84b1cecff58567c697bfb96f18eecfbbb367ed9fce861ae9bcd68072477337e4"]]
+#: src/main.qml:954
 msgid "Unpin Launcher"
 msgstr "取消固定启动器"
 
@@ -78,24 +78,24 @@ msgstr "取消固定启动器"
 # TolkTolk records:
 # [["aad98e3a404d8220b1cb33d686aba60e56bc6637a4dbd2a0a2958c213f0fbb97",
 # "contextual:8e85b2b01459ae8f6f787d472c00b926003c895861e01500e0d82489731d3a0f"]]
-#: src/main.qml:883
+#: src/main.qml:971
 msgid "Untile Window"
-msgstr "取消平铺窗口"
+msgstr "浮动窗口"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["99f8a49618a45e8a6db627822a8f2459c9a97a23201de7501ced80db4322d912",
-# "contextual:cc8f790900cae22951f8b265e1ec0c132f7d2a47fe56f20a114ceaa132635440"]]
-#: src/main.cpp:178
+# [["494823f4adaf6a434599f23eacd8c08d2779acd37fe3cf1d22224bdb56c23cc1",
+# "contextual:738b5fcb4e253923265837c059b646ba6be217cc2691227f8fc429238733d733"]]
+#: src/main.cpp:198
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
 msgstr ""
-"专为Nitrux打造的基于QML的工作区程序坞，采用MauiKit和LayerShell-"
-"Qt构建。具备精确的空间管理和多输出配置功能。通过Hyprland集成，可追踪、分组并循环切换所有工作区中打开的窗口，支持事件驱动更新。支持自动检测XDG启动器、拖动排序固定位置、水平滚动、可选的自动隐藏功能，以及标准的鼠标点击操作。对于被固定的应用程序，会显示未读消息的标志，并统计启动器的使用次数，包括兼容的消息客户端。用户还可以通过快捷方式轻松选择被固定的应用程序。"
+"专为Nitrux设计的基于QML的工作区dock，采用MauiKit和LayerShell-"
+"Qt构建。具备精确的空间管理和多输出配置功能，可通过Hyprland集成在所有工作区中追踪、分组并循环切换打开的窗口，支持事件驱动的更新机制。同时具备自动检测XDG启动器、拖动排序固定位置、水平滚动、可选的自动隐藏功能以及标准的鼠标点击控制方式。对于被固定的应用程序，还会显示未读消息的数量，并支持兼容的消息客户端。用户还可以通过快捷方式轻松选择被固定的应用程序。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:377c028d1ca516e6b7de62f8ebd015a5b7cfabe9eb6d57c9791efa2e606ef5c6"]]
-#: src/main.cpp:180
+# "contextual:ed3140d18980d422cf37f18e7d0b65bd639c64640b52326672d38c6f1cef5cfa"]]
+#: src/main.cpp:200
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."

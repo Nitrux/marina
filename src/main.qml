@@ -2,6 +2,7 @@
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Window
 
@@ -702,6 +703,86 @@ Window
                     }
                 }
 
+                Window
+                {
+                    id: launcherTip
+
+                    readonly property real inset: 1 / Screen.devicePixelRatio
+                    readonly property Item anchorItem: popupAnchorMarker
+                    readonly property int targetX:
+                    {
+                        // Track layout changes that mapToItem does not observe.
+                        const geometry = [dockViewport.x, dockViewport.contentX, dockContent.x,
+                                          launcher.x, launcher.width, anchorItem.x]
+                        const center = anchorItem.mapToItem(root.contentItem, 0, 0)
+                        return Math.round(Math.max(0, Math.min(root.width - width, center.x - width / 2)))
+                    }
+                    readonly property int targetY: -height - Maui.Style.space.small
+
+                    transientParent: root
+                    screen: root.screen
+                    flags: Qt.ToolTip | Qt.FramelessWindowHint
+                           | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
+                    color: "transparent"
+                    readonly property bool showTip: root.visible && root.dockExpanded
+                                                    && launcher.visuallyHovered && !pointer.pressed
+                                                    && !reorderDrag.active && !dockViewport.moving
+                                                    && !launcher.removing && launcher.name.length > 0
+                                                    && root.transientSurfaceCount === 0
+                    onShowTipChanged:
+                    {
+                        if (showTip)
+                            Qt.callLater(function() {
+                                if (!launcherTip.showTip)
+                                    return
+
+                                layerShellHelper.configureQtPopupAnchor(launcherTip, launcherTip.targetX,
+                                                                       launcherTip.targetY)
+                                launcherTip.visible = true
+                            })
+                        else
+                            visible = false
+                    }
+
+                    width: Math.min(root.width, Math.ceil(tipLabel.implicitWidth + inset * 2))
+                    height: Math.ceil(tipLabel.implicitHeight + inset * 2)
+                    x: targetX
+                    y: targetY
+
+                    Label
+                    {
+                        id: tipLabel
+
+                        anchors.fill: parent
+                        anchors.margins: launcherTip.inset
+                        padding: Maui.Style.space.small
+                        Maui.Theme.colorSet: Maui.Theme.Tooltip
+                        Maui.Theme.inherit: false
+                        text: launcher.name
+                        textFormat: Text.PlainText
+                        renderType: Text.CurveRendering
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                        color: Maui.Theme.textColor
+
+                        background: Rectangle
+                        {
+                            radius: Maui.Style.radiusV
+                            color: tipLabel.Maui.Theme.backgroundColor
+                            border.width: launcherTip.inset
+                            border.color: Qt.alpha(tipLabel.Maui.Theme.textColor, 0.10)
+                        }
+
+                        layer.enabled: visible && GraphicsInfo.api !== GraphicsInfo.Software
+                        layer.effect: MultiEffect
+                        {
+                            autoPaddingEnabled: true
+                            shadowEnabled: false
+                        }
+                    }
+                }
+
                 Item
                 {
                     id: popupAnchorMarker
@@ -711,6 +792,13 @@ Window
                     width: 1
                     height: 1
                     visible: true
+
+                    Rectangle
+                    {
+                        anchors.fill: parent
+                        visible: false
+                        color: "#ff3b30"
+                    }
                 }
 
                 Timer

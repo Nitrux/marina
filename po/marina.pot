@@ -16,42 +16,42 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.qml:737
+#: src/main.qml:825
 msgid "%1 actions"
 msgstr ""
 
-#: src/main.qml:896
+#: src/main.qml:984
 msgid "Close Window"
 msgstr ""
 
-#: src/main.cpp:176 src/main.qml:50
+#: src/main.cpp:196 src/main.qml:51
 msgid "Marina"
 msgstr ""
 
-#: src/main.qml:852
+#: src/main.qml:940
 msgid "Open New Window"
 msgstr ""
 
-#: src/main.qml:867
+#: src/main.qml:955
 msgid "Pin Launcher"
 msgstr ""
 
-#: src/main.qml:882
+#: src/main.qml:970
 msgid "Tile Window"
 msgstr ""
 
-#: src/main.qml:866
+#: src/main.qml:954
 msgid "Unpin Launcher"
 msgstr ""
 
-#: src/main.qml:883
+#: src/main.qml:971
 msgid "Untile Window"
 msgstr ""
 
-#: src/main.cpp:178
+#: src/main.cpp:198
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
 msgstr ""
 
-#: src/main.cpp:180
+#: src/main.cpp:200
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr ""

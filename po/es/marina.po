@@ -21,16 +21,16 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4e75c0cb74b6fbb2bd37233159634e9b1223b8345d0ae805f3e1f6bc91153fb1",
-# "contextual:a05df35f3282c767e576391a174d610261a57ed9876f0cc2d55e778794a6b36f"]]
-#: src/main.qml:737
+# "contextual:e57715371da93d8f6d669cc10ae0bf151f5f905499a27252d59a91f33164f241"]]
+#: src/main.qml:825
 msgid "%1 actions"
 msgstr "Acciones %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5d4bca945e656651bff91509b127c8ef45a9a68fc9fc99cf24ccdbc5f0c5afca",
-# "contextual:50205360253d8563cf5aa48948f1c1d30d6d5fdc122d3ccbfbb0c9e152c69223"]]
-#: src/main.qml:896
+# "contextual:822c05c7bdd562b6741501c355ee411f798bae3e309523fa4e9230c48dfff57c"]]
+#: src/main.qml:984
 msgid "Close Window"
 msgstr "Cerrar ventana"
 
@@ -38,27 +38,28 @@ msgstr "Cerrar ventana"
 # 
 # 
 # 
-# TolkTolk records:
-# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:fe7cd2e0d94abbe3946a963e7e0a2fe73d1fc202888c4c7b14789e3c542af745"]]
-# TolkTolk records:
-# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:1e3e35d24175baf836416ccefe89220f10ed9baffb5db7d3c6fac80ce238f107"]]
+# 
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
 # "contextual:1e3e35d24175baf836416ccefe89220f10ed9baffb5db7d3c6fac80ce238f107"]]
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
 # "contextual:1e3e35d24175baf836416ccefe89220f10ed9baffb5db7d3c6fac80ce238f107"]]
-#: src/main.cpp:176 src/main.qml:50
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:1e3e35d24175baf836416ccefe89220f10ed9baffb5db7d3c6fac80ce238f107"]]
+# TolkTolk records:
+# [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
+# "contextual:9d5efc365a9c3af76b9f5af5610e3e88345431c469d6b225856392724645d20e"]]
+#: src/main.cpp:196 src/main.qml:51
 msgid "Marina"
 msgstr "Marina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0b8b447c4c8c8edf0b674faa61b38b1f75da00d67d6403f4bd19493f30963dfb",
-# "contextual:cb9b323f74565774e35c72884f214aa76d4636785ea0c9066b0639bc0478d552"]]
-#: src/main.qml:852
+# "contextual:677038d8181609821f4175b3dcf5a876b0b0e72f09418cce1d74f7e1ec42dfb4"]]
+#: src/main.qml:940
 msgid "Open New Window"
 msgstr "Abrir nueva ventana"
 
@@ -66,23 +67,23 @@ msgstr "Abrir nueva ventana"
 # TolkTolk records:
 # [["d428fe444a6047dacd42df2182dbc50484387a149587c7c604fa8b8ae8ea9b30",
 # "contextual:6a032970ede6dd384a2c00cc7334afc303efa7eb788392624eab84e688762ad3"]]
-#: src/main.qml:867
+#: src/main.qml:955
 msgid "Pin Launcher"
-msgstr "Pin Launcher"
+msgstr "Anclar lanzador"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3bddf2fa4d0147fbbdbc5581bf2df7a230ed66e5d1de6a9ec958968cc83aa68f",
-# "contextual:5dc2eda2735f8dde7923f6894126dcb6ee0c5b5e7748f1c45cbf29087ddc47b8"]]
-#: src/main.qml:882
+# "contextual:50bb56123c502ea5f214e59751f134c85f9ac480b91e8f40b212186871951c4f"]]
+#: src/main.qml:970
 msgid "Tile Window"
 msgstr "Ventana en mosaico"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e7bc6913bb28b9130dc81ed85eb0df0309550e1a5c2a0ee5bef43ba91df970df",
-# "contextual:ab456533f2a380f6d27918f22a6a788d4d1fa7b52b508e38e182ff3f0085706e"]]
-#: src/main.qml:866
+# "contextual:a5c5fefd65a8a582a93dd2b2300afc265f72e83bacb88082872e946f21ba4432"]]
+#: src/main.qml:954
 msgid "Unpin Launcher"
 msgstr "Desanclar lanzador"
 
@@ -90,23 +91,22 @@ msgstr "Desanclar lanzador"
 # TolkTolk records:
 # [["342baaa20b6eb47f144e3074d541542472766ddbf2e1e3209c250dd779025eaa",
 # "contextual:0e41fa265f36b57cf3a91c4a4064cf0da569a52c19a008d6c9dcf4a52bad663c"]]
-#: src/main.qml:883
+#: src/main.qml:971
 msgid "Untile Window"
-msgstr "Desplegar ventana"
+msgstr "Ventana flotante"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["c221b91cf3c1a0b972d7b45cb3a366c9702879ddeb707bc4409cff78f6cfdeab",
-# "contextual:4e43cb4ca976c86289927cd9a38ed32916692784cf1c28e7810c2d95a17d058b"]]
-#: src/main.cpp:178
+# [["c7e003a7e4af68101a9a91531cc2b7e4388560f01854f4e6799cc782c6bb56aa",
+# "contextual:2cfb413101b1d61a9c611f2e9cedf5a56828aec7bc4613af762706edf2264e19"]]
+#: src/main.cpp:198
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
-msgstr ""
-"Barra de trabajo para Nitrux desarrollada con MauiKit y LayerShell-Qt."
+msgstr "Muelle de trabajo para Nitrux construido con MauiKit y LayerShell-Qt."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:9f2742caec73bb58842f1c7d7f9d2781eb379a497f3b4ee809e881be0bc2fd9c"]]
-#: src/main.cpp:180
+# "contextual:dff971bdea973c80767e5f8b73997a37c4428eea9ad26c07c725f6fd1ee31a28"]]
+#: src/main.cpp:200
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."

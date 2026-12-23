@@ -21,32 +21,32 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b4cc11510c8be0abc932dab2c3bb5bab6cdbeb9791ef1436909ac86441e7a586",
-# "contextual:86a07183ed073a97408688583be4d321ef0c44d5dbd328ed86ab4c4efc44cade"]]
-#: src/main.qml:737
+# "contextual:f38a81116871333a2a769b01876572e385af3f7c9cf1e64fb16f2501a7a9c2cf"]]
+#: src/main.qml:825
 msgid "%1 actions"
 msgstr "Actions %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["53d7fef884b944926d9ab98d990830abf0e79fe4af7a55c73e595435f2a60c02",
-# "contextual:375fc67ecfcfeb63711df063e7fc0f142af987584ee9ea4fa7717a1e99ddce40"]]
-#: src/main.qml:896
+# "contextual:7f2290a5205b2570c16a568dfe055f31796e0419bc21d523739618f783399c49"]]
+#: src/main.qml:984
 msgid "Close Window"
 msgstr "Fermer la fenêtre"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:544ca1aa7a6a006c00551edb207100b2900131584abeaae28ebaa88bbf990fda"]]
-#: src/main.cpp:176 src/main.qml:50
+# "contextual:348c6525259afb72243dfc33955d53775d8b53d330bc46e66c9b68721d7bec9f"]]
+#: src/main.cpp:196 src/main.qml:51
 msgid "Marina"
 msgstr "Marina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["dc06651eaa0eada55a9778557dede7ee553048e859772c709c299915ebae60aa",
-# "contextual:a09f1ef50bc009f07afb048d0ded8cee4dbd0ed77156ce1017eaf6ac032a41e1"]]
-#: src/main.qml:852
+# "contextual:89d6ebca616bfdc6818ae7aa2b18c55f34ea86088e098dde839bfe62bdc3d37a"]]
+#: src/main.qml:940
 msgid "Open New Window"
 msgstr "Ouvrir une nouvelle fenêtre"
 
@@ -54,39 +54,39 @@ msgstr "Ouvrir une nouvelle fenêtre"
 # TolkTolk records:
 # [["a13e3bd786d69aaf6ef9b8aac78a37150458c5a8551acaa52a085e6f9c4e0784",
 # "contextual:da44ed4f0c1dee0a459e744391d5a83938fd7104c357bfb0a64431fb23e70154"]]
-#: src/main.qml:867
+#: src/main.qml:955
 msgid "Pin Launcher"
-msgstr "Ancrer l'application"
+msgstr "Épingler le lanceur"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["601d1a62fe338f66a43acd46d05cfc53f8528b9af2607398aabe0474b958355c",
 # "contextual:ecb057d5bcbc9f040b6d473353155c3bd7ff1e19c412e3e9e9d10883d82c986a"]]
-#: src/main.qml:882
+#: src/main.qml:970
 msgid "Tile Window"
-msgstr "Agrandir la fenêtre"
+msgstr "Fenêtre en mosaïque"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["1fdecbff42389fb5f4f27405a14dd9d750e9bf28cd541282c080c72addeb2ca1",
-# "contextual:a8fc7bd33379a0f6543df41bc885366061a630a2c449fcebd9f720a68a30be0d"]]
-#: src/main.qml:866
+# [["dcbb9e573577fc961419cd354b4b79799b24f4d1f28698111f228a691fa19bd3",
+# "contextual:7eb31f19b93a8aed4db1c68e4b79896ca0dfee3d4d106f3a830e9e27469029b8"]]
+#: src/main.qml:954
 msgid "Unpin Launcher"
-msgstr "Désélectionner lanceur"
+msgstr "Dépiner le lanceur"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["8617972d36f5371f250aa8d85c06722fbec43fed3cc64e9ed538d8d31d080518",
 # "contextual:1063e24e093a08dfee425886eb804fd74ee0d6a92e177dc91fb5d9fbf955f2d4"]]
-#: src/main.qml:883
+#: src/main.qml:971
 msgid "Untile Window"
-msgstr "Désactiver la disposition en tuiles"
+msgstr "Fenêtre flottante"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["764240b58d026c790dae14b0b853eb9760e9b4d19f67c19c9b9f125c760bfbd3",
-# "contextual:3422745b5c355fae2060b9e20bd14aeb250450b15255f2ba86a88f7b15e3205f"]]
-#: src/main.cpp:178
+# "contextual:c07079232ff6244121f9795e271268f055188151b30608075c817d36d516e82b"]]
+#: src/main.cpp:198
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
 msgstr ""
 "Barre d'outils de bureau pour Nitrux conçue avec MauiKit et LayerShell-Qt."
@@ -94,7 +94,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:37d89f91767e4deb9b1f77958723eed393e81b30602d86949712b728c1dd4f4a"]]
-#: src/main.cpp:180
+# "contextual:47ff1d0631b302c0e72fbe274f0b7f93512c93f42060f8ab8e070d2f7d925b42"]]
+#: src/main.cpp:200
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."

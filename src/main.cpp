@@ -20,6 +20,7 @@
 #include <QStandardPaths>
 #include <QSurfaceFormat>
 #include <QTimer>
+#include <QVariant>
 #include <QWindow>
 
 #include <algorithm>
@@ -37,6 +38,25 @@
 
 namespace
 {
+class LayerShellHelper final : public QObject
+{
+    Q_OBJECT
+
+public:
+    Q_INVOKABLE void configureQtPopupAnchor(QWindow *window, int dockX, int dockY)
+    {
+        if (!window)
+            return;
+
+        // The marker is already mapped into the parent surface's coordinates.
+        window->setProperty("_q_waylandPopupAnchorRect", QRect(dockX, dockY, 1, 1));
+        window->setProperty("_q_waylandPopupAnchor",
+                            QVariant::fromValue(Qt::Edges(Qt::TopEdge | Qt::LeftEdge)));
+        window->setProperty("_q_waylandPopupGravity",
+                            QVariant::fromValue(Qt::Edges(Qt::BottomEdge | Qt::RightEdge)));
+    }
+};
+
 class AutoHideInputController final : public QObject
 {
     Q_OBJECT
@@ -191,6 +211,7 @@ int main(int argc, char *argv[])
     DockModel dockModel;
     Marina::GlobalShortcutController globalShortcutController(&dockModel);
     AutoHideInputController autoHideInputController;
+    LayerShellHelper layerShellHelper;
     QQmlApplicationEngine engine;
     QObject::connect(&globalShortcutController,
                      &Marina::GlobalShortcutController::launcherPressed,
@@ -204,6 +225,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(QStringLiteral("autoHideInputController"),
                                               &autoHideInputController);
 
+    engine.rootContext()->setContextProperty(QStringLiteral("layerShellHelper"), &layerShellHelper);
     QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/app/marina/main.qml")));
     if (component.isError())
     {

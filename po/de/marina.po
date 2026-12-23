@@ -21,32 +21,32 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["dfbf58b0d8be1a67b02c3e090906c50b407ae3e6e0bb64f684d326aebabc41af",
-# "contextual:242893cc1b71ac9f2679ae6cdcc8df164bd29297af83bd348223ccaf0883d7a4"]]
-#: src/main.qml:737
+# "contextual:24953a6a38b85becd7577365aa21f66f1894a600b08a07461bc4d7b51f9ec2d7"]]
+#: src/main.qml:825
 msgid "%1 actions"
 msgstr "Aktionen für %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5680f4c53e18e7c9aefd99750720ede11bf393c728261d5b530bba5d5f3f5e17",
-# "contextual:671d18c35e6e7e893ccd417b05bbe5ee6bf1e41e0cc0ae6704887db0eb8d6617"]]
-#: src/main.qml:896
+# "contextual:3b141e9ff9c6e3363027a9c3dcb08b7402d171ce2e1c0c32b9aad20cc50fd7d4"]]
+#: src/main.qml:984
 msgid "Close Window"
 msgstr "Fenster schließen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c9ebdaf3ca35bffbdd82ce5091be9dc22b6038594e4d257fbf559156807c1f4",
-# "contextual:b7c614272b8f45b7a9f53d675ec1cb48c3423ad9641a0c3cb3d7a388d4f943e5"]]
-#: src/main.cpp:176 src/main.qml:50
+# "contextual:bc6fd724f16defc66b89718fadbfd2d6528cdf4229751fe2a7879e720e691594"]]
+#: src/main.cpp:196 src/main.qml:51
 msgid "Marina"
 msgstr "Marina"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3e71e3f7d850d13368797cb8e3459572dfa03c96e36b1d91fe2f3b307a50f58d",
-# "contextual:a1bfb7304d6ea272fcd9161c5d9d144e2821215dbb42c6357abc52fa619dcb21"]]
-#: src/main.qml:852
+# "contextual:91f100434926cdab527d5048b34eea995f9927a11e19ebcc5560c4f747ddde42"]]
+#: src/main.qml:940
 msgid "Open New Window"
 msgstr "Neue Fenster öffnen"
 
@@ -54,23 +54,23 @@ msgstr "Neue Fenster öffnen"
 # TolkTolk records:
 # [["e73d6c90d3491a2669bc80df6ce558b5e07a069ca2f697b9d7501d257d6f1ca9",
 # "contextual:37c3918d71ab3176fba71341ef04175d2f725185dde89c5ee44b637cc22acb33"]]
-#: src/main.qml:867
+#: src/main.qml:955
 msgid "Pin Launcher"
-msgstr "Lancer pinnen"
+msgstr "Starter anheften"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7c4ae1790b300bc5f8e7e53177bf1406ed14091b2ac3036d6f9ca584fe076d3c",
 # "contextual:de2ee8c8efc5e014f5816ea8cb59357cadef463a5fd55d2ea4f5d667999781ec"]]
-#: src/main.qml:882
+#: src/main.qml:970
 msgid "Tile Window"
-msgstr "Fenster anordnen"
+msgstr "Gekacheltes Fenster"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0f36e4d37ca206c971fa08208105a84c0b1d069b284076ffcb528a995a499e4a",
-# "contextual:fe5f8947da02dea79a385f1a6ed1a7b7226962e6fa8f3287c1aee334ea87392f"]]
-#: src/main.qml:866
+# "contextual:75baf47ff2e49a89f49b60897ef705234241948905963b94302724f19341e65c"]]
+#: src/main.qml:954
 msgid "Unpin Launcher"
 msgstr "Lösen Sie den Pin von „Launcher“"
 
@@ -78,15 +78,15 @@ msgstr "Lösen Sie den Pin von „Launcher“"
 # TolkTolk records:
 # [["e638352906c480ca79a4bdfb5e35ba0df5a3b6e1f28c7a5b201cf0b7f83094b8",
 # "contextual:c98a44e2a45b070a317368ba2ce1c131d72882d6d82450ead2341183e1f4c3c3"]]
-#: src/main.qml:883
+#: src/main.qml:971
 msgid "Untile Window"
-msgstr "Entfalten Sie das Fenster"
+msgstr "Schwebendes Fenster"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["6f96e4307311802a8c8c6af403973bed3ae62dbef0e4637b26d80fb251ab3486",
-# "contextual:9abb13364b729b940e1c4f3c4ab11a3a28feca9255915937f88b6b5b9f77a3f4"]]
-#: src/main.cpp:178
+# "contextual:3a45c02c81920ce74736c1509715abd28f72d9bd1654c8e25d7f2d9deed4e084"]]
+#: src/main.cpp:198
 msgid "Workspace dock for Nitrux built with MauiKit and LayerShell-Qt."
 msgstr ""
 "Arbeitsplatzdock für Nitrux, entwickelt mit MauiKit und LayerShell-Qt."
@@ -94,7 +94,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7ec45f3070fabfef8a6c5d8f62836bbf8a99873ba6742a06c216b6f1525fa20e",
-# "contextual:ca1b12002a1722cc7099233b866fab1104c1d612524c6c4271a3ad97aa96ce47"]]
-#: src/main.cpp:180
+# "contextual:31d7836b92d628b05b4fe0d489040f68f46a6325d6d545bbaba760043af7827f"]]
+#: src/main.cpp:200
 msgid "© %1 Nitrux Latinoamericana S.C."
 msgstr "© %1 Nitrux Latinoamericana S.C."
