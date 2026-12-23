@@ -3,7 +3,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
-import QtQuick.Layouts
 import QtQuick.Window
 
 import org.mauikit.controls as Maui
@@ -16,8 +15,8 @@ Window
     readonly property int availableWidth: Math.max(1, Screen.width - 24)
     readonly property int launcherHoverInset:
         Math.ceil((dockModel.iconSize + 8) * 0.06) + 1
-    readonly property int naturalWidth:
-        Math.max(1, dockContent.implicitWidth + 20 + (launcherHoverInset * 2))
+    readonly property real naturalWidth:
+        Math.max(1, dockContent.width + 20 + (launcherHoverInset * 2))
     property bool autoHideExpanded: true
     property int transientSurfaceCount: 0
     readonly property bool dockExpanded: !dockModel.autoHide
@@ -233,6 +232,7 @@ Window
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.alignWhenCentered: false
         width: root.presentationWidth
         opacity: 1
         transform: Translate { y: root.hiddenOffset }
@@ -265,7 +265,7 @@ Window
                               : 0
         clip: true
         contentWidth: Math.max(width,
-                               dockContent.implicitWidth + (root.launcherHoverInset * 2))
+                               dockContent.width + (root.launcherHoverInset * 2))
         contentHeight: height
         flickableDirection: Flickable.HorizontalFlick
         boundsBehavior: Flickable.StopAtBounds
@@ -276,16 +276,54 @@ Window
             policy: ScrollBar.AlwaysOff
         }
 
-        RowLayout
+        Item
         {
             id: dockContent
 
+            readonly property real spacing: Maui.Style.space.small
+            readonly property real cellWidth: dockModel.iconSize + 8
+
+            // Coalesce model notifications and compute destinations once per change.
+            function positionLaunchers()
+            {
+                let extent = 0
+                let previous = null
+                for (let i = 0; i < launcherRepeater.count; ++i)
+                {
+                    const item = launcherRepeater.itemAt(i)
+                    if (!item || item.removing)
+                        continue
+
+                    if (previous)
+                        extent += previous.pinned && !item.pinned ? spacing * 2 : spacing
+
+                    item.x = extent
+                    item.positioned = true
+                    extent += cellWidth
+                    previous = item
+                }
+                width = extent
+            }
+
+            onCellWidthChanged: Qt.callLater(positionLaunchers)
+            onSpacingChanged: Qt.callLater(positionLaunchers)
+
+            // The background and viewport follow this extent independently of the icons.
+            Behavior on width
+            {
+                NumberAnimation
+                {
+                    duration: root.launcherTransitionDuration
+                    easing.type: Easing.InOutCubic
+                }
+            }
+
             x: root.launcherHoverInset
                + Math.max(0,
-                          (dockViewport.width - implicitWidth
+                          (dockViewport.width - width
                            - (root.launcherHoverInset * 2)) / 2)
-            y: Math.round((dockViewport.height - implicitHeight) / 2)
-            spacing: Maui.Style.space.small
+            y: Math.round((dockViewport.height - height) / 2)
+            height: root.height - 8
             enabled: root.dockExpanded
             opacity: 1
 
@@ -295,6 +333,8 @@ Window
             {
                 id: launcherRepeater
                 model: dockModel
+                onItemAdded: Qt.callLater(dockContent.positionLaunchers)
+                onItemRemoved: Qt.callLater(dockContent.positionLaunchers)
 
                 delegate: Item
                 {
@@ -338,18 +378,28 @@ Window
                         ? "0"
                         : String(index + 1)
 
-                    readonly property real separatorBuffer:
-                        separatorBefore && index > 0 ? Maui.Style.space.small : 0
+                    property bool positioned: false
+                    onIndexChanged: Qt.callLater(dockContent.positionLaunchers)
+                    onPinnedChanged: Qt.callLater(dockContent.positionLaunchers)
+                    onRemovingChanged: Qt.callLater(dockContent.positionLaunchers)
 
-                    Layout.preferredWidth: (dockModel.iconSize + 8) * presence
-                    Layout.leftMargin: separatorBuffer * presence
-                    Layout.rightMargin: -dockContent.spacing * (1 - presence)
+                    width: dockContent.cellWidth
+                    height: dockContent.height
                     opacity: presence
                     enabled: !removing
-                    Layout.preferredHeight: root.height - 8
                     scale: visuallyHovered ? 1.12 : 1.0
                     z: visuallyHovered ? 2 : 1
                     transform: Translate { x: launcher.dragOffset }
+
+                    Behavior on x
+                    {
+                        enabled: launcher.positioned
+                        NumberAnimation
+                        {
+                            duration: root.launcherTransitionDuration
+                            easing.type: Easing.InOutCubic
+                        }
+                    }
 
                     Behavior on presence
                     {
@@ -711,6 +761,9 @@ Window
                     readonly property Item anchorItem: popupAnchorMarker
                     readonly property int targetX:
                     {
+                        if (!showTip)
+                            return 0
+
                         // Track layout changes that mapToItem does not observe.
                         const geometry = [dockViewport.x, dockViewport.contentX, dockContent.x,
                                           launcher.x, launcher.width, anchorItem.x]
