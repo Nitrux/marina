@@ -133,6 +133,9 @@ Window
 
         onHoveredChanged:
         {
+            if (!hovered)
+                previewPopup.dismiss()
+
             if (hovered)
             {
                 root.autoHideExpanded = true
@@ -210,6 +213,88 @@ Window
                 && !dockHover.hovered
                 && !root.launcherShortcutMode)
                 hideTimer.restart()
+        }
+    }
+
+    // Keep the Wayland anchor stable while the visible panel moves between launchers.
+    Window
+    {
+        id: previewPopup
+
+        property Item current: null
+        readonly property real inset: Maui.Style.space.small
+        readonly property real maximumFrameHeight: Maui.Style.units.gridUnit * 11
+
+        visible: false
+        transientParent: root
+        screen: root.screen
+        flags: Qt.FramelessWindowHint | Qt.ToolTip
+               | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
+        color: "transparent"
+        Maui.Theme.colorSet: Maui.Theme.View
+        Maui.Theme.inherit: false
+        width: root.width
+        height: Math.ceil(maximumFrameHeight + (current ? current.titleHeight : 0) + inset * 3)
+        y: -height - Maui.Style.space.small
+
+        function present(content)
+        {
+            releaseTimer.stop()
+            current = content
+            if (!visible)
+            {
+                layerShellHelper.configureQtPopupAnchor(previewPopup, 0, y)
+                visible = true
+            }
+        }
+
+        function dismiss()
+        {
+            releaseTimer.stop()
+            visible = false
+            current = null
+        }
+
+        onCurrentChanged: if (!current) visible = false
+
+        // Bridge the space between icons and the next asynchronous capture.
+        Timer
+        {
+            id: releaseTimer
+            interval: root.launcherTransitionDuration
+            onTriggered: previewPopup.dismiss()
+        }
+
+        Rectangle
+        {
+            id: previewPanel
+
+            property rect bounds: previewPopup.current ? previewPopup.current.destination() : Qt.rect(0, 0, 0, 0)
+            x: bounds.x
+            width: bounds.width
+            height: bounds.height
+            anchors.bottom: parent.bottom
+
+            Behavior on bounds
+            {
+                enabled: previewPopup.visible && previewPopup.current !== null
+                PropertyAnimation
+                {
+                    duration: root.launcherTransitionDuration
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            radius: Maui.Style.radiusV + Maui.Style.space.tiny
+            color: Qt.alpha(previewPopup.Maui.Theme.backgroundColor, 0.76)
+            border.width: 1 / Screen.devicePixelRatio
+            border.color: Qt.alpha(previewPopup.Maui.Theme.textColor, 0.10)
+            layer.enabled: previewPopup.visible && GraphicsInfo.api !== GraphicsInfo.Software
+            layer.effect: MultiEffect
+            {
+                autoPaddingEnabled: true
+                shadowEnabled: false
+            }
         }
     }
 
@@ -760,6 +845,8 @@ Window
                                                     && !launcher.removing && launcher.name.length > 0
                                                     && root.transientSurfaceCount === 0
 
+                onHoverActiveChanged: if (hoverActive && !running) previewPopup.dismiss()
+
                 function hoverPopupX(popupWidth)
                 {
                     // Track layout changes that mapToItem does not observe.
@@ -782,7 +869,7 @@ Window
                     flags: Qt.ToolTip | Qt.FramelessWindowHint
                            | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
                     color: "transparent"
-                    readonly property bool showTip: launcher.hoverActive && !previewPopup.showPreview
+                    readonly property bool showTip: launcher.hoverActive && !previewPopup.current
                     onShowTipChanged:
                     {
                         if (showTip)
@@ -837,22 +924,40 @@ Window
                     }
                 }
 
-                Window
+                Item
                 {
-                    id: previewPopup
+                    id: previewContent
 
-                    readonly property real inset: Maui.Style.space.small
+                    parent: previewPanel
+                    anchors.fill: parent
+                    opacity: previewPopup.current === previewContent ? 1 : 0
+
+                    Behavior on opacity
+                    {
+                        enabled: previewPopup.visible && previewPopup.current !== null
+                        NumberAnimation { duration: root.launcherTransitionDuration }
+                    }
+
                     readonly property bool requested: launcher.hoverActive && launcher.running
                                                       && launcher.windowAddresses.length > 0 && previews.previewWidth > 0
                     property size frameSize: Qt.size(0, 0)
-                    readonly property bool showPreview: requested && frameSize.height > 0
+                    readonly property bool retainFrames: requested || previewPopup.current === previewContent || opacity > 0
+                    readonly property real titleHeight: previewTitle.implicitHeight
+
+                    function destination()
+                    {
+                        const width = Math.min(root.width, Math.ceil(Math.max(previewTitle.implicitWidth,
+                                                                             frameSize.width) + previewPopup.inset * 2))
+                        const height = Math.ceil(titleHeight + frameSize.height + previewPopup.inset * 3)
+                        return Qt.rect(launcher.hoverPopupX(width), 0, width, height)
+                    }
 
                     // A hidden window has no layout pass yet. Measure each completed capture directly.
                     function updateFrames()
                     {
                         let w = 0
                         let h = 0
-                        for (let i = 0; requested && i < previewRepeater.count; ++i)
+                        for (let i = 0; retainFrames && i < previewRepeater.count; ++i)
                         {
                             const image = previewRepeater.itemAt(i)
                             if (!image || !image.hasFrame)
@@ -866,128 +971,94 @@ Window
 
                     onRequestedChanged:
                     {
-                        if (!requested)
-                            frameSize = Qt.size(0, 0)
-                    }
-
-                    readonly property int targetX: showPreview ? launcher.hoverPopupX(width) : 0
-                    readonly property int targetY: -height - Maui.Style.space.small
-
-                    visible: false
-                    transientParent: root
-                    screen: root.screen
-                    // Keep this separate hover surface non-grabbing, like Valenz notification bubbles.
-                    flags: Qt.FramelessWindowHint | Qt.ToolTip
-                           | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
-                    color: "transparent"
-                    Maui.Theme.colorSet: Maui.Theme.View
-                    Maui.Theme.inherit: false
-                    width: Math.min(root.width, Math.ceil(Math.max(previewTitle.implicitWidth,
-                                                                 frameSize.width) + inset * 2))
-                    height: Math.ceil(previewTitle.implicitHeight + frameSize.height + inset * 3)
-                    x: targetX
-                    y: targetY
-
-                    function showAtAnchor()
-                    {
-                        if (!showPreview)
-                            return
-
-                        // Wayland reads the anchor when the surface is mapped.
-                        visible = false
-                        layerShellHelper.configureQtPopupAnchor(previewPopup, targetX, targetY)
-                        visible = true
+                        if (requested && frameSize.height > 0)
+                            previewPopup.present(previewContent)
+                        else if (!requested && previewPopup.current === previewContent)
+                        {
+                            if (pointer.pressed || reorderDrag.active || dockViewport.moving || launcher.removing)
+                                previewPopup.dismiss()
+                            else
+                                releaseTimer.restart()
+                        }
                     }
 
                     onFrameSizeChanged:
                     {
-                        if (frameSize.height > 0)
-                            Qt.callLater(showAtAnchor)
-                        else
-                            visible = false
+                        if (requested && frameSize.height > 0)
+                            previewPopup.present(previewContent)
+                        else if (requested && previewPopup.current === previewContent)
+                            previewPopup.dismiss()
                     }
 
-                    Rectangle
+                    Label
                     {
-                        anchors.fill: parent
-                        radius: Maui.Style.radiusV + Maui.Style.space.tiny
-                        color: Qt.alpha(previewPopup.Maui.Theme.backgroundColor, 0.76)
-                        border.width: 1 / Screen.devicePixelRatio
-                        border.color: Qt.alpha(previewPopup.Maui.Theme.textColor, 0.10)
-                        layer.enabled: previewPopup.visible && GraphicsInfo.api !== GraphicsInfo.Software
-                        layer.effect: MultiEffect
+                        id: previewTitle
+
+                        anchors.top: parent.top
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.margins: previewPopup.inset
+                        text: launcher.name
+                        textFormat: Text.PlainText
+                        horizontalAlignment: Text.AlignHCenter
+                        elide: Text.ElideRight
+                        color: previewPopup.Maui.Theme.textColor
+                    }
+
+                    Row
+                    {
+                        id: previews
+
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.top: previewTitle.bottom
+                        anchors.topMargin: previewPopup.inset
+                        transformOrigin: Item.Top
+                        scale: Math.min(1, Math.max(0, parent.width - previewPopup.inset * 2) / Math.max(1, width),
+                                        Math.max(0, parent.height - y - previewPopup.inset) / Math.max(1, height))
+                        spacing: Maui.Style.space.small
+                        readonly property real availableWidth: root.width - 2 * previewPopup.inset
+                                                               - spacing * Math.max(0, launcher.windowCount - 1)
+                        readonly property real previewWidth: Math.min(Maui.Style.units.gridUnit * 16,
+                                                                     availableWidth / Math.max(1, launcher.windowCount))
+
+                        Repeater
                         {
-                            autoPaddingEnabled: true
-                            shadowEnabled: false
-                        }
-
-                        Label
-                        {
-                            id: previewTitle
-
-                            anchors.top: parent.top
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.margins: previewPopup.inset
-                            text: launcher.name
-                            textFormat: Text.PlainText
-                            horizontalAlignment: Text.AlignHCenter
-                            elide: Text.ElideRight
-                            color: previewPopup.Maui.Theme.textColor
-                        }
-
-                        Row
-                        {
-                            id: previews
-
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.top: previewTitle.bottom
-                            anchors.topMargin: previewPopup.inset
-                            spacing: Maui.Style.space.small
-                            readonly property real availableWidth: root.width - 2 * previewPopup.inset
-                                                                   - spacing * Math.max(0, launcher.windowCount - 1)
-                            readonly property real previewWidth: Math.min(Maui.Style.units.gridUnit * 16,
-                                                                         availableWidth / Math.max(1, launcher.windowCount))
-
-                            Repeater
+                            id: previewRepeater
+                            onItemAdded: Qt.callLater(previewContent.updateFrames)
+                            onItemRemoved: Qt.callLater(previewContent.updateFrames)
+                            model: previewContent.retainFrames
+                                   ? launcher.windowAddresses.split(",") : []
+                            delegate: Image
                             {
-                                id: previewRepeater
-                                onItemAdded: Qt.callLater(previewPopup.updateFrames)
-                                onItemRemoved: Qt.callLater(previewPopup.updateFrames)
-                                model: previewPopup.requested
-                                       ? launcher.windowAddresses.split(",") : []
-                                delegate: Image
+                                id: previewImage
+
+                                required property string modelData
+                                readonly property bool hasFrame: status === Image.Ready && implicitWidth > 1
+                                source: "image://windowpreview/" + modelData
+                                sourceSize.width: Math.floor(previews.previewWidth * Screen.devicePixelRatio)
+                                sourceSize.height: Math.ceil(previewPopup.maximumFrameHeight * Screen.devicePixelRatio)
+                                asynchronous: true
+                                cache: false
+                                visible: hasFrame
+                                onWidthChanged: Qt.callLater(previewContent.updateFrames)
+                                onHeightChanged: Qt.callLater(previewContent.updateFrames)
+                                width: hasFrame ? implicitWidth / Screen.devicePixelRatio : 0
+                                height: hasFrame ? implicitHeight / Screen.devicePixelRatio : 0
+                                fillMode: Image.PreserveAspectFit
+
+                                layer.enabled: hasFrame && Maui.Style.radiusV > 0 && GraphicsInfo.api !== GraphicsInfo.Software
+                                layer.effect: MultiEffect
                                 {
-                                    id: previewImage
-
-                                    required property string modelData
-                                    readonly property bool hasFrame: status === Image.Ready && implicitWidth > 1
-                                    source: "image://windowpreview/" + modelData
-                                    sourceSize.width: Math.floor(previews.previewWidth * Screen.devicePixelRatio)
-                                    sourceSize.height: Math.ceil(Maui.Style.units.gridUnit * 11 * Screen.devicePixelRatio)
-                                    asynchronous: true
-                                    cache: false
-                                    visible: hasFrame
-                                    onWidthChanged: Qt.callLater(previewPopup.updateFrames)
-                                    onHeightChanged: Qt.callLater(previewPopup.updateFrames)
-                                    width: hasFrame ? implicitWidth / Screen.devicePixelRatio : 0
-                                    height: hasFrame ? implicitHeight / Screen.devicePixelRatio : 0
-                                    fillMode: Image.PreserveAspectFit
-
-                                    layer.enabled: hasFrame && Maui.Style.radiusV > 0 && GraphicsInfo.api !== GraphicsInfo.Software
-                                    layer.effect: MultiEffect
+                                    maskEnabled: true
+                                    maskThresholdMin: 0.5
+                                    maskSpreadAtMin: 1.0
+                                    maskSource: ShaderEffectSource
                                     {
-                                        maskEnabled: true
-                                        maskThresholdMin: 0.5
-                                        maskSpreadAtMin: 1.0
-                                        maskSource: ShaderEffectSource
+                                        sourceItem: Rectangle
                                         {
-                                            sourceItem: Rectangle
-                                            {
-                                                width: previewImage.width
-                                                height: previewImage.height
-                                                radius: Maui.Style.radiusV
-                                            }
+                                            width: previewImage.width
+                                            height: previewImage.height
+                                            radius: Maui.Style.radiusV
                                         }
                                     }
                                 }
