@@ -219,6 +219,13 @@ QVariant DockModel::data(const QModelIndex &index, int role) const
             return entry.name;
         case IconRole:
             return entry.icon;
+        case WindowAddressesRole:
+        {
+            QStringList addresses;
+            for (const auto &window : entry.windows)
+                addresses.append(window.address);
+            return addresses.join(QLatin1Char(','));
+        }
         case RunningRole:
             return !entry.windows.isEmpty();
         case ActiveRole:
@@ -272,7 +279,8 @@ QHash<int, QByteArray> DockModel::roleNames() const
         {MessageCountRole, "messageCount"},
         {LaunchingRole, "launching"},
         {SeparatorRole, "separatorBefore"},
-        {RemovingRole, "removing"}
+        {RemovingRole, "removing"},
+        {WindowAddressesRole, "windowAddresses"}
     };
 }
 

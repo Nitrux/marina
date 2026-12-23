@@ -35,6 +35,7 @@
 
 #include "controllers/dockmodel.h"
 #include "controllers/globalshortcuts.h"
+#include "controllers/windowpreview.h"
 
 namespace
 {
@@ -213,6 +214,7 @@ int main(int argc, char *argv[])
     AutoHideInputController autoHideInputController;
     LayerShellHelper layerShellHelper;
     QQmlApplicationEngine engine;
+    engine.addImageProvider(QStringLiteral("windowpreview"), new Marina::WindowPreviewProvider);
     QObject::connect(&globalShortcutController,
                      &Marina::GlobalShortcutController::launcherPressed,
                      &dockModel,

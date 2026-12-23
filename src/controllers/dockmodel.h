@@ -49,7 +49,8 @@ public:
         MessageCountRole,
         LaunchingRole,
         SeparatorRole,
-        RemovingRole
+        RemovingRole,
+        WindowAddressesRole
     };
     Q_ENUM(Role)
 

@@ -3,7 +3,9 @@ set(marina_SRCS
     controllers/dockmodel.cpp
     controllers/dockmodel.h
     controllers/globalshortcuts.cpp
-    controllers/globalshortcuts.h)
+    controllers/globalshortcuts.h
+    controllers/windowpreview.cpp
+    controllers/windowpreview.h)
 
 qt_add_executable(${PROJECT_NAME}
     MANUAL_FINALIZATION
@@ -12,6 +14,7 @@ qt_add_executable(${PROJECT_NAME}
 qt_generate_wayland_protocol_client_sources(${PROJECT_NAME}
     PRIVATE_CODE
     FILES
+        "${CMAKE_CURRENT_SOURCE_DIR}/protocols/hyprland-toplevel-export-v1.xml"
         "${CMAKE_CURRENT_SOURCE_DIR}/protocols/hyprland-global-shortcuts-v1.xml")
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
