@@ -1642,6 +1642,57 @@ bool DockModel::launch(const DockEntry &entry)
         program = m_terminalProgram;
     }
 
+    if ((program == QLatin1String("waydroid") || program == QLatin1String("/usr/bin/waydroid"))
+        && arguments.size() == 3 && arguments.at(0) == QLatin1String("app")
+        && arguments.at(1) == QLatin1String("launch"))
+    {
+        const QString appId = entry.appId;
+        if (m_launchingAppIds.contains(appId))
+            return true;
+
+        // A running session can precede Android's platform service by several seconds.
+        setLaunching(appId, true);
+        auto *timer = m_launchTimers.value(appId);
+        timer->stop();
+        auto *probe = new QProcess(timer);
+        const auto fail = [this, appId, timer, name = entry.name]() {
+            if (m_launchTimers.value(appId) != timer)
+                return;
+            setLaunching(appId, false);
+            emit launchFailed(name);
+        };
+        QTimer::singleShot(60000, probe, fail);
+        connect(probe, &QProcess::errorOccurred, probe, [fail](QProcess::ProcessError error) {
+            if (error == QProcess::FailedToStart)
+                fail();
+        });
+        connect(probe, &QProcess::finished, probe,
+                [this, appId, timer, probe, program, arguments, fail](int code, QProcess::ExitStatus status) {
+            if (m_launchTimers.value(appId) != timer)
+                return;
+
+            const QByteArray output = probe->readAllStandardOutput().trimmed();
+            const bool checkingSession = probe->arguments().first() == QLatin1String("status");
+            // Waydroid starts a stopped session itself and defers launch until unlock.
+            const bool stopped = checkingSession && output.contains("Session:\tSTOPPED");
+            if (code == 0 && status == QProcess::NormalExit && (stopped || (!checkingSession && output == "1")))
+            {
+                probe->deleteLater();
+                if (!QProcess::startDetached(program, arguments))
+                    return fail();
+                timer->start();
+                QTimer::singleShot(500, this, &DockModel::refresh);
+                return;
+            }
+
+            QTimer::singleShot(checkingSession ? 0 : 1000, probe, [probe, program]() {
+                probe->start(program, {QStringLiteral("prop"), QStringLiteral("get"), QStringLiteral("sys.boot_completed")});
+            });
+        });
+        probe->start(program, {QStringLiteral("status")});
+        return true;
+    }
+
     const bool started = QProcess::startDetached(program, arguments);
     if (started)
     {
