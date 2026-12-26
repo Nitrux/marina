@@ -869,7 +869,7 @@ Window
                     flags: Qt.ToolTip | Qt.FramelessWindowHint
                            | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
                     color: "transparent"
-                    readonly property bool showTip: launcher.hoverActive && !previewPopup.current
+                    readonly property bool showTip: launcher.hoverActive && !previewContent.requested && !previewPopup.current
                     onShowTipChanged:
                     {
                         if (showTip)
