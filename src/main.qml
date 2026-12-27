@@ -368,6 +368,8 @@ Window
             readonly property real spacing: Maui.Style.space.small
             readonly property real cellWidth: dockModel.iconSize + 8
 
+            property bool hasUnpinnedLauncher: false
+
             // Coalesce model notifications and compute destinations once per change.
             function positionLaunchers()
             {
@@ -387,6 +389,7 @@ Window
                     extent += cellWidth
                     previous = item
                 }
+                hasUnpinnedLauncher = previous !== null && !previous.pinned
                 width = extent
             }
 
@@ -504,7 +507,7 @@ Window
                     ToolSeparator
                     {
                         visible: launcher.separatorBefore && launcher.index > 0
-                        opacity: launcher.presence
+                        opacity: launcher.removing && dockContent.hasUnpinnedLauncher ? 1 : launcher.presence
                         orientation: Qt.Vertical
                         parent: separatorLayer
                         x:

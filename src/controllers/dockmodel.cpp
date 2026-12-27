@@ -7,7 +7,6 @@
 #include <array>
 #include <limits>
 #include <memory>
-#include <ranges>
 #include <utility>
 
 #include <QDir>
@@ -1328,6 +1327,7 @@ void DockModel::updateLauncherEntry(const QString &applicationUri,
 void DockModel::rebuild(const QJsonArray &clients)
 {
     QHash<QString, DockEntry> runningEntries;
+    QStringList runningOrder;
     QSet<int> fullscreenMonitorIds;
     QSet<QString> reportedAddresses;
     const auto isFullscreen = [](const QJsonValue &value) {
@@ -1406,6 +1406,7 @@ void DockModel::rebuild(const QJsonArray &clients)
         DockEntry &entry = runningEntries[appId];
         if (entry.appId.isEmpty())
         {
+            runningOrder.append(appId);
             entry.appId = appId;
             const auto desktop = m_desktopEntries.constFind(appId);
             if (desktop != m_desktopEntries.constEnd())
@@ -1438,7 +1439,6 @@ void DockModel::rebuild(const QJsonArray &clients)
     }
 
     QList<DockEntry> nextEntries;
-    QSet<QString> added;
     for (const QString &configuredId : std::as_const(m_pinnedIds))
     {
         QString appId = configuredId;
@@ -1464,19 +1464,18 @@ void DockModel::rebuild(const QJsonArray &clients)
         }
         entry.pinned = true;
         nextEntries.append(entry);
-        added.insert(appId);
     }
 
-    QList<DockEntry> unpinned = runningEntries.values();
-    std::ranges::sort(unpinned, [](const DockEntry &left, const DockEntry &right) {
-        return left.name.localeAwareCompare(right.name) < 0;
-    });
-    for (DockEntry &entry : unpinned)
+    // Keep existing launchers in place, then append new apps in first-seen order.
+    for (const DockEntry &entry : std::as_const(m_entries))
     {
-        if (added.contains(entry.appId))
-            continue;
-
-        nextEntries.append(entry);
+        if (!entry.pinned && runningEntries.contains(entry.appId))
+            nextEntries.append(runningEntries.take(entry.appId));
+    }
+    for (const QString &appId : std::as_const(runningOrder))
+    {
+        if (runningEntries.contains(appId))
+            nextEntries.append(runningEntries.take(appId));
     }
 
     // Keep departing delegates alive until their QML exit animation finishes.
