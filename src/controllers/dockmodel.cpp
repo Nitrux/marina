@@ -8,6 +8,7 @@
 #include <limits>
 #include <memory>
 #include <ranges>
+#include <utility>
 
 #include <QDir>
 #include <QDirIterator>
@@ -88,6 +89,48 @@ DockModel::DockModel(QObject *parent)
 
     initializeSettings();
     discoverDesktopEntries();
+
+    // Waydroid can create the launcher and its PNG in either order after login.
+    auto *waydroidWatcher = new QFileSystemWatcher(this);
+    auto *waydroidReload = new QTimer(this);
+    waydroidReload->setSingleShot(true);
+    waydroidReload->setInterval(250);
+    const auto waydroidFiles = [waydroidWatcher]() {
+        const QString apps = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation);
+        const QString icons = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+            + QStringLiteral("/waydroid/data/icons");
+        QStringList paths;
+        for (QString path : {apps, icons})
+        {
+            // Watch the nearest existing parent until the first install creates the directory.
+            while (!path.isEmpty() && !QFileInfo(path).isDir())
+                path = QFileInfo(path).absolutePath();
+            if (!path.isEmpty() && !QDir(path).isRoot() && !paths.contains(path))
+                paths.append(path);
+        }
+        for (const auto &path : waydroidWatcher->directories())
+            if (!paths.contains(path))
+                waydroidWatcher->removePath(path);
+        for (const auto &path : std::as_const(paths))
+            if (!waydroidWatcher->directories().contains(path))
+                waydroidWatcher->addPath(path);
+
+        return QDir(apps).entryList({QStringLiteral("waydroid.*.desktop")}, QDir::Files)
+            + QDir(icons).entryList({QStringLiteral("*.png")}, QDir::Files);
+    };
+    connect(waydroidWatcher, &QFileSystemWatcher::directoryChanged, waydroidReload,
+            [waydroidReload] { waydroidReload->start(); });
+    connect(waydroidReload, &QTimer::timeout, this, [this, waydroidFiles, previous = waydroidFiles()]() mutable {
+        const auto current = waydroidFiles();
+        if (current == previous)
+            return;
+        previous = current;
+        m_desktopEntries.clear();
+        m_desktopAliases.clear();
+        m_desktopIconAliases.clear();
+        discoverDesktopEntries();
+        rebuild(m_lastClients);
+    });
 
     QDBusConnection::sessionBus().connect(
         QString(),
