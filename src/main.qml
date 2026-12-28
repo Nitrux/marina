@@ -410,8 +410,8 @@ Window
                + Math.max(0,
                           (dockViewport.width - width
                            - (root.launcherHoverInset * 2)) / 2)
-            y: Math.round((dockViewport.height - height) / 2)
-            height: root.height - 8
+            y: Math.round((dockModel.dockHeight - height) / 2)
+            height: dockModel.dockHeight - 8
             enabled: root.dockExpanded
             opacity: 1
 
@@ -528,13 +528,7 @@ Window
                                     : currentPoint
                             return ((currentPoint.x + previousPoint.x) / 2) - (width / 2)
                         }
-                        y:
-                        {
-                            const layoutGeometry = [dockContent.y, dockViewport.y,
-                                                    dockViewport.contentY, separatorLayer.y,
-                                                    launcher.y, launcher.height]
-                            return dockContent.mapToItem(separatorLayer, launcher.x, launcher.y).y + 10
-                        }
+                        y: Math.round((dockModel.dockHeight - height) / 2)
                         width: leftPadding + 1 + rightPadding
                         height: topPadding + 8 + bottomPadding
                         z: 3
