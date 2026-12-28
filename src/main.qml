@@ -536,7 +536,7 @@ Window
                             return dockContent.mapToItem(separatorLayer, launcher.x, launcher.y).y + 10
                         }
                         width: leftPadding + 1 + rightPadding
-                        height: Math.max(1, launcher.height - 20)
+                        height: topPadding + 8 + bottomPadding
                         z: 3
                         topPadding: 14
                         bottomPadding: 14
