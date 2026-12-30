@@ -1395,7 +1395,10 @@ void DockModel::rebuild(const QJsonArray &clients)
             continue;
         const qint64 pid = client.value(QStringLiteral("pid")).toVariant().toLongLong();
         const QString processName = processNameFromPid(pid);
-        QString appId = desktopIdForWindowClass(windowClass);
+        // Waydroid also launches through hcvl, so its executable alias is ambiguous.
+        const bool hcvlDialog = windowClass.compare(QStringLiteral("org.nitrux.hcvl"), Qt::CaseInsensitive) == 0
+            || windowClass.compare(QStringLiteral("hcvl"), Qt::CaseInsensitive) == 0;
+        QString appId = hcvlDialog ? QStringLiteral("org.nitrux.hcvl") : desktopIdForWindowClass(windowClass);
         if (appId.isEmpty())
             appId = desktopIdForWindowClass(processName);
         if (appId.isEmpty())
@@ -1419,7 +1422,7 @@ void DockModel::rebuild(const QJsonArray &clients)
             else
             {
                 entry.name = displayNameForClass(windowClass);
-                entry.icon = desktopIconForWindow(windowClass);
+                entry.icon = desktopIconForWindow(hcvlDialog ? appId : windowClass);
                 if (entry.icon.isEmpty())
                     entry.icon = desktopIconForWindow(processName);
                 if (entry.icon.isEmpty())
