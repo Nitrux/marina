@@ -12,7 +12,8 @@ TARGET_ARCH="${TARGET_ARCH:-$(dpkg --print-architecture)}"
 
 source_dir="$repo_root"
 
-# MauiKit software MUST be built with CMake and ECM; NEVER use Meson.
+#--  MauiKit software must be built with CMake and ECM; never use Meson.
+
 build_dir="$repo_root/build"
 cmake_dir="$build_dir/cmake"
 stage_dir="$build_dir/package"
